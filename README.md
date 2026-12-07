@@ -203,7 +203,3 @@ Asset Template discovery, population and navigation coverage:
 - `example.spec.ts` contains framework example tests.
 
 See [docs/TEST_INVENTORY.md](docs/TEST_INVENTORY.md), [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md), and [docs/REFACTORING_REPORT.md](docs/REFACTORING_REPORT.md).
-
-## Stabilization checkpoint FS-02
-
-`npm test` now lists tests without executing them as a temporary safety default. Use `npm run test:setup:admin` only when an approved live login is needed. `npm run test:authenticated-admin` and `npm run test:assets:cylinder` reuse existing state with `--no-deps`; expired state must be regenerated explicitly. Legacy functional tests still log in manually. Do not run unfiltered `npx playwright test` against the live application. The Driver truck-selection helper and Products POST probe require review before regression execution. CI is temporarily static-only. See docs/STABILIZATION_REPORT.md.
