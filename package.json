@@ -1,0 +1,35 @@
+{
+  "name": "tracking-bottles-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test --list",
+    "test:list": "playwright test --list",
+    "test:auth": "playwright test --project=authentication",
+    "test:dashboard": "playwright test tests/dashboard",
+    "test:assets": "playwright test tests/assets",
+    "test:assets:cylinder": "playwright test --project=authenticated-single-cylinder --no-deps",
+    "test:assets:templates": "playwright test tests/assets/single-cylinder/template-integration --project=authenticated-single-cylinder --no-deps",
+    "test:rbac": "playwright test tests/rbac",
+    "test:smoke": "playwright test tests/smoke --project=chromium",
+    "test:authenticated-admin": "playwright test --project=authenticated-admin --no-deps",
+    "test:report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "test:setup:admin": "playwright test --project=admin-setup",
+    "test:setup:roles": "playwright test --project=admin-setup --project=branch-manager-setup --project=driver-setup --project=super-admin-setup",
+    "test:examples": "playwright test --project=framework-examples"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
