@@ -1,5 +1,12 @@
 import { test, expect } from "@playwright/test";
-import { fillSingleCylinderForm, type CylinderAssetTemplate } from "../../../helpers/cylinder-form.helper";
+import {
+  fillSingleCylinderForm,
+  type CylinderAssetTemplate,
+} from "../../../helpers/cylinder-form.helper";
+
+test.use({
+  serviceWorkers: "block",
+});
 
 const mandatoryCylinderFields = [
   {
@@ -83,8 +90,24 @@ for (const scenario of mandatoryCylinderFields) {
     console.log("Original value:", originalValue);
 
     // 4. Clear only the selected field
-    await field.clear();
-    await field.blur();
+    if (scenario.type === "date") {
+      await field.click();
+
+      await field.press("Control+A");
+      await field.press("Backspace");
+
+      console.log(
+        "Date value after keyboard clearing:",
+        await field.inputValue(),
+      );
+
+      await field.press("Tab");
+
+      console.log("Date value after losing focus:", await field.inputValue());
+    } else {
+      await field.clear();
+      await field.blur();
+    }
 
     await expect(field).toHaveValue("");
 
@@ -104,6 +127,22 @@ for (const scenario of mandatoryCylinderFields) {
     const buttonEnabled = await createButton.isEnabled();
 
     console.log("Create button enabled:", buttonEnabled);
+
+    const dateInputs = dialog.getByPlaceholder("MM/DD/YYYY");
+
+    const dateValues = await dateInputs.evaluateAll((elements) =>
+      elements.map((element) => (element as HTMLInputElement).value),
+    );
+
+    console.log("\n========== DATES BEFORE SUBMISSION ==========");
+
+    console.table([
+      {
+        manufactureDate: dateValues[0],
+        latestTestDate: dateValues[1],
+        retestDueDate: dateValues[2],
+      },
+    ]);
 
     const requestCountBefore = creationRequests.length;
 

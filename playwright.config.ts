@@ -56,6 +56,7 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
     // Existing tests with manual login
+    // Functional tests using role-based authentication fixtures
     {
       name: "chromium",
 
@@ -70,6 +71,13 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
       },
+
+      dependencies: [
+        "admin-setup",
+        "branch-manager-setup",
+        "driver-setup",
+        "super-admin-setup",
+      ],
     },
 
     // Admin authenticated functional tests
