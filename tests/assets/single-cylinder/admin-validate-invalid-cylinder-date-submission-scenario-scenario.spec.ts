@@ -1,5 +1,12 @@
 import { test, expect } from "@playwright/test";
-import { convertToApiDate, fillSingleCylinderForm, type CylinderAssetTemplate } from "../../../helpers/cylinder-form.helper";
+import {
+  convertToApiDate,
+  fillSingleCylinderForm,
+  type CylinderAssetTemplate,
+} from "../../../helpers/cylinder-form.helper";
+test.use({
+  serviceWorkers: "block",
+});
 
 const invalidCylinderDateCases = [
   {

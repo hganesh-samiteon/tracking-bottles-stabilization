@@ -1,5 +1,11 @@
 import { test, expect } from "@playwright/test";
-import { fillSingleCylinderForm, type CylinderAssetTemplate } from "../../../helpers/cylinder-form.helper";
+import {
+  fillSingleCylinderForm,
+  type CylinderAssetTemplate,
+} from "../../../helpers/cylinder-form.helper";
+test.use({
+  serviceWorkers: "block",
+});
 
 const untouchedDateCases = [
   {
@@ -64,6 +70,44 @@ for (const scenario of untouchedDateCases) {
 
     const missingDate = dateInputs.nth(scenario.index);
 
+    // SC-DT-09: Retest Due Date is automatically populated.
+    if (scenario.skipDate === "retest") {
+      const manufactureDate = await dateInputs.nth(0).inputValue();
+      const actualRetestDate = await missingDate.inputValue();
+
+      console.log("\n========== SC-DT-09 ==========");
+
+      console.table([
+        {
+          manufactureDate,
+          manuallyEnteredRetest: false,
+          actualRetestDate,
+          autoPopulated: actualRetestDate !== "",
+        },
+      ]);
+
+      // Verify automatic population for the current scenario
+      await expect(missingDate).not.toHaveValue("");
+
+      await page.screenshot({
+        path: test.info().outputPath("SC-DT-09-automatic-retest-date.png"),
+        fullPage: true,
+      });
+
+      await dialog
+        .getByRole("button", {
+          name: "Cancel",
+          exact: true,
+        })
+        .click();
+
+      await expect(dialog).not.toBeVisible();
+
+      return;
+    }
+
+    // Manufacture and Latest Test Date must remain empty
+    // for their respective mandatory validation scenarios.
     await expect(missingDate).toHaveValue("");
 
     console.log(`\n========== ${scenario.id} ==========`);

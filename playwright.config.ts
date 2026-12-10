@@ -66,6 +66,7 @@ export default defineConfig({
         "**/smoke/example.spec.ts",
         "**/*.authenticated.spec.ts",
         "**/assets/single-cylinder/**/*.spec.ts",
+        "**/assets/pallet/**/*.spec.ts",
       ],
 
       use: {
@@ -103,6 +104,19 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
 
+        storageState: "playwright/.auth/admin.json",
+      },
+
+      dependencies: ["admin-setup"],
+    },
+
+    {
+      name: "authenticated-pallet",
+
+      testMatch: "**/assets/pallet/**/*.spec.ts",
+
+      use: {
+        ...devices["Desktop Chrome"],
         storageState: "playwright/.auth/admin.json",
       },
 

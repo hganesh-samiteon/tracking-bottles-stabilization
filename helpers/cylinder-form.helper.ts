@@ -164,6 +164,7 @@ export async function fillSingleCylinderForm(
   page: Page,
   options: {
     skipDate?: "manufacture" | "latestTest" | "retest";
+    skipDates?: ("manufacture" | "latestTest" | "retest")[];
     skipDropdown?:
       | "branch"
       | "cylinderType"
@@ -313,10 +314,16 @@ export async function fillSingleCylinderForm(
   for (const [index, dateField] of dateFields.entries()) {
     const input = dateInputs.nth(index);
 
-    if (options.skipDate === dateField.key) {
-      await expect(input).toHaveValue("");
+    if (
+      options.skipDate === dateField.key ||
+      options.skipDates?.some((date) => date === dateField.key)
+    ) {
+      const actualValue = await input.inputValue();
 
-      console.log(`${dateField.key} intentionally left empty`);
+      console.log(
+        `${dateField.key} intentionally untouched. ` +
+        `Current value: ${actualValue || "(empty)"}`
+      );
 
       continue;
     }
@@ -354,7 +361,6 @@ export function convertToApiDate(date: string): string {
 
   return `${year}-${month}-${day}`;
 }
-
 
 export function convertToUiDate(apiDate: string): string {
   const [year, month, day] = apiDate.split("T")[0].split("-");
@@ -478,7 +484,6 @@ export async function validateCylinderTemplateFields(
   return results;
 }
 
-
 export async function changeTemplateDropdown(
   page: Page,
   index: number,
@@ -553,5 +558,3 @@ export async function changeTemplateDropdown(
     status: actualValue === alternative ? "PASS" : "FAIL",
   };
 }
-
-

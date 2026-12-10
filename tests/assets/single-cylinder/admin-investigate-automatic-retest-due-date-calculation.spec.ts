@@ -1,10 +1,31 @@
 import { test, expect } from "@playwright/test";
-import { fillSingleCylinderForm, type CylinderAssetTemplate } from "../../../helpers/cylinder-form.helper";
+import {
+  fillSingleCylinderForm,
+  type CylinderAssetTemplate,
+} from "../../../helpers/cylinder-form.helper";
+
+test.use({
+  serviceWorkers: "block",
+});
 
 test("Admin - investigate automatic Retest Due Date calculation", async ({
   page,
 }) => {
-  const { dialog, cylinderData } = await fillSingleCylinderForm(page);
+  // Prevent accidental creation or modification of records
+  await page.context().route("**/*", async (route) => {
+    const method = route.request().method();
+
+    if (["GET", "HEAD", "OPTIONS"].includes(method)) {
+      await route.continue();
+      return;
+    }
+
+    await route.abort("blockedbyclient");
+  });
+
+  const { dialog, cylinderData } = await fillSingleCylinderForm(page, {
+    skipDates: ["latestTest", "retest"],
+  });
 
   const dateInputs = dialog.getByPlaceholder("MM/DD/YYYY");
 
@@ -112,6 +133,51 @@ test("Admin - investigate automatic Retest Due Date calculation", async ({
     path: test.info().outputPath("automatic-retest-date-investigation.png"),
     fullPage: true,
   });
+
+  // Investigate Manufacture Date dependency
+  console.log("\n========== MANUFACTURE DATE DEPENDENCY ==========");
+
+  const manufactureScenarios = [
+    {
+      manufacture: "06/20/2018",
+      predictedRetest: "06/20/2028",
+    },
+    {
+      manufacture: "03/10/2022",
+      predictedRetest: "03/10/2032",
+    },
+    {
+      manufacture: "09/25/2024",
+      predictedRetest: "09/25/2034",
+    },
+  ];
+
+  const manufactureResults = [];
+
+  for (const scenario of manufactureScenarios) {
+    const previousRetest = await retestDueDate.inputValue();
+
+    await manufactureDate.fill(scenario.manufacture);
+    await manufactureDate.blur();
+
+    await expect(manufactureDate).toHaveValue(scenario.manufacture);
+
+    // Temporary diagnostic observation window
+    await page.waitForTimeout(700);
+
+    const actualRetest = await retestDueDate.inputValue();
+
+    manufactureResults.push({
+      manufactureDate: scenario.manufacture,
+      previousRetest,
+      predictedRetest: scenario.predictedRetest,
+      actualRetest,
+      autoUpdated: actualRetest !== previousRetest,
+      matchesTenYearRule: actualRetest === scenario.predictedRetest,
+    });
+  }
+
+  console.table(manufactureResults);
 
   // Cancel without saving
   await dialog
