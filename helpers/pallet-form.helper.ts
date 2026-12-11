@@ -136,3 +136,105 @@ export async function fillPalletForm(
     description,
   };
 }
+
+export type PalletTemplateMandatoryField =
+  | "templateName"
+  | "assetType"
+  | "manufacturer";
+
+export async function openPalletTemplateForm(page: Page) {
+  const dialog = await openPalletForm(page);
+
+  await dialog
+    .getByRole("button", {
+      name: "Create asset template",
+      exact: true,
+    })
+    .click();
+
+  const templateDialog = page.getByRole("dialog");
+
+  await expect(
+    templateDialog.getByRole("heading", {
+      name: "Create Asset Template",
+      exact: true,
+    }),
+  ).toBeVisible();
+
+  await expect(
+    templateDialog.getByRole("radio", {
+      name: "Pallet",
+      exact: true,
+    }),
+  ).toBeChecked();
+
+  return templateDialog;
+}
+
+export async function fillPalletTemplateForm(
+  page: Page,
+  options: {
+    skipFields?: PalletTemplateMandatoryField[];
+  } = {},
+) {
+  const dialog = await openPalletTemplateForm(page);
+
+  const skipFields = options.skipFields ?? [];
+
+  const templateData = {
+    name: `AUTO-PL-TEMPLATE-${Date.now()}`,
+    assetType: "",
+    manufacturer: "",
+  };
+
+  const templateName = dialog.getByRole("textbox");
+
+  const dropdowns = dialog.getByRole("combobox");
+
+  await expect(templateName).toHaveCount(1);
+  await expect(dropdowns).toHaveCount(2);
+
+  console.log("\n========== FILLING PALLET TEMPLATE ==========");
+
+  // 1. Template Name
+  if (!skipFields.includes("templateName")) {
+    await templateName.fill(templateData.name);
+
+    await templateName.blur();
+
+    await expect(templateName).toHaveValue(templateData.name);
+  } else {
+    await expect(templateName).toHaveValue("");
+
+    console.log("Template Name intentionally skipped");
+  }
+
+  // 2. Asset Type
+  if (!skipFields.includes("assetType")) {
+    templateData.assetType = await selectCylinderDropdown(
+      page,
+      "Select asset type",
+      "Asset Type",
+    );
+  } else {
+    console.log("Asset Type intentionally skipped");
+  }
+
+  // 3. Manufacturer
+  if (!skipFields.includes("manufacturer")) {
+    templateData.manufacturer = await selectCylinderDropdown(
+      page,
+      "Select manufacturer",
+      "Manufacturer",
+    );
+  } else {
+    console.log("Manufacturer intentionally skipped");
+  }
+
+  return {
+    dialog,
+    templateData,
+    templateName,
+    dropdowns,
+  };
+}

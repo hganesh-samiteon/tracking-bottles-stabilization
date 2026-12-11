@@ -34,6 +34,19 @@ export default defineConfig({
       retries: 0,
     },
 
+    {
+      name: "authenticated-bulk-upload",
+
+      testMatch: "**/assets/bulk-upload/**/*.spec.ts",
+
+      use: {
+        ...devices["Desktop Chrome"],
+        storageState: "playwright/.auth/admin.json",
+      },
+
+      dependencies: ["admin-setup"],
+    },
+
     ...[
       ["branch-manager-setup", /Authenticate Branch Manager$/],
       ["driver-setup", /Authenticate Driver$/],
@@ -67,6 +80,7 @@ export default defineConfig({
         "**/*.authenticated.spec.ts",
         "**/assets/single-cylinder/**/*.spec.ts",
         "**/assets/pallet/**/*.spec.ts",
+        "**/assets/bulk-upload/**/*.spec.ts",
       ],
 
       use: {
