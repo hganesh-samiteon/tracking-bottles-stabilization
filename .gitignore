@@ -21,3 +21,7 @@ node_modules/
 /asset-export-*.txt
 /asset-import-*.txt
 /asset-barcode-*.txt
+/asset-template-*.txt
+/asset-specification-*.txt
+/asset-classification-*.txt
+/rental-rate-*.txt
