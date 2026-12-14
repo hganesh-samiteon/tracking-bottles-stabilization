@@ -14,3 +14,7 @@ node_modules/
 
 # Playwright authentication state
 /playwright/.auth/
+
+# Temporary automation execution logs
+/asset-edit-*.txt
+/asset-filter-*.txt
