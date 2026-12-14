@@ -193,10 +193,9 @@ export async function openAssetForEditing(page: Page, kind: EditKind) {
 export function getEditForm(dialog: Locator) {
   const textboxes = dialog.getByRole("textbox");
 
-  const serialReasonLabel = dialog.getByText(
-    "Serial Number Change Reason",
-    { exact: false },
-  );
+  const serialReasonLabel = dialog.getByText("Serial Number Change Reason", {
+    exact: false,
+  });
 
   return {
     textboxes,
@@ -317,21 +316,27 @@ export async function captureAssetUpdate(
 
   try {
     await expect
-      .poll(() => writes.length, { timeout: 8000 })
-      .toBeGreaterThan(initialCount);
+      .poll(
+        () =>
+          writes
+            .slice(initialCount)
+            .some(
+              (write) =>
+                write.origin === "https://bighorn-bottling.vercel.app" &&
+                write.endpoint === `/api/proxy/assets/${assetId}` &&
+                write.method === "PATCH",
+            ),
+        { timeout: 8000 },
+      )
+      .toBe(true);
   } catch (error) {
     const page = saveButton.page();
 
-    console.log(
-      "\n========== NO UPDATE REQUEST GENERATED ==========",
-    );
+    console.log("\n========== NO UPDATE REQUEST GENERATED ==========");
 
     console.log(await page.locator("body").ariaSnapshot());
 
-    console.log(
-      "Captured writes:",
-      JSON.stringify(writes, null, 2),
-    );
+    console.log("Captured writes:", JSON.stringify(writes, null, 2));
 
     throw error;
   }
@@ -345,8 +350,8 @@ export async function captureAssetUpdate(
   const update = newWrites.find(
     (write) =>
       write.origin === "https://bighorn-bottling.vercel.app" &&
-      /\/assets(?:\/|$)/.test(write.endpoint) &&
-      ["PUT", "PATCH", "POST"].includes(write.method),
+      write.endpoint === `/api/proxy/assets/${assetId}` &&
+      write.method === "PATCH",
   );
 
   expect(update, "Expected an intercepted asset update request").toBeDefined();

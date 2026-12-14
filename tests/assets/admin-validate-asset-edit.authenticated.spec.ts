@@ -106,11 +106,8 @@ for (const scenario of identifierScenarios) {
 
     await expect(form.barcode).toHaveValue(asset.barcode);
 
-    await expect(form.row.getByRole("cell").nth(0)).toHaveText(
-      asset.serialNumber,
-    );
-
-    await expect(form.row.getByRole("cell").nth(1)).toHaveText(asset.barcode);
+    expect(form.originalRowCells[0].trim()).toBe(asset.serialNumber);
+    expect(form.originalRowCells[1].trim()).toBe(asset.barcode);
 
     await expect(form.description).toHaveValue(asset.description ?? "");
 
@@ -473,24 +470,37 @@ test("Admin - AL-ED-15 - Verify modified Cylinder update fields", async ({
 
   const barcode = `ED${timestamp}`;
 
-  const description = "Automation modified Cylinder";
+  const description = `Automation modified Cylinder ${timestamp}`;
+  const serialChangeReason = "Automation serial number correction";
+  const barcodeChangeReason = "Automation barcode correction";
 
   await form.serialNumber.fill(serialNumber);
+  await expect(form.serialReasonLabel).toBeVisible();
+  await expect(form.textboxes).toHaveCount(8);
+  await form.serialNumberChangeReason.fill(serialChangeReason);
 
-  await form.barcode.fill(barcode);
-
+  await expect(form.barcodeAfterSerialChange).toHaveValue(form.asset.barcode);
+  await form.barcodeAfterSerialChange.fill(barcode);
+  await expect(
+    form.dialog.getByText("Barcode Change Reason", { exact: false }),
+  ).toBeVisible();
+  await expect(form.textboxes).toHaveCount(9);
+  await form.barcodeChangeReasonAfterSerialChange.fill(barcodeChangeReason);
   await form.description.fill(description);
 
   const expectedFillStatus =
     form.asset.fillStatus === "FULL" ? "Empty" : "Full";
-
   await selectEditOption(page, form.dropdowns.nth(6), expectedFillStatus);
 
   await expect(form.serialNumber).toHaveValue(serialNumber);
-
-  await expect(form.barcode).toHaveValue(barcode);
-
+  await expect(form.serialNumberChangeReason).toHaveValue(serialChangeReason);
+  await expect(form.barcodeAfterSerialChange).toHaveValue(barcode);
+  await expect(form.barcodeChangeReasonAfterSerialChange).toHaveValue(
+    barcodeChangeReason,
+  );
   await expect(form.description).toHaveValue(description);
+  console.log("\n========== FINAL MODIFIED FORM ==========");
+  console.log(await form.dialog.ariaSnapshot());
 
   const update = await captureAssetUpdate(
     form.saveButton,
@@ -503,16 +513,21 @@ test("Admin - AL-ED-15 - Verify modified Cylinder update fields", async ({
     contentType: "application/json",
   });
 
-  expect(update.payload).toEqual(
+  expect(update.method).toBe("PATCH");
+  expect(update.endpoint).toBe(`/api/proxy/assets/${form.asset.id}`);
+  expect.soft(update.payload).toEqual(
     expect.objectContaining({
       serialNumber,
+      serialNumberChangeReason: serialChangeReason,
       barcode,
-      description,
+      barcodeChangeReason,
       fillStatus: expectedFillStatus.toUpperCase(),
     }),
   );
-
-  console.log("Modified fields present in blocked request.");
+  expect
+    .soft(update.payload, "Modified Cylinder description must be submitted")
+    .toEqual(expect.objectContaining({ description }));
+  console.log("Update request intercepted and blocked.");
 });
 
 // ==========================================
@@ -536,11 +551,20 @@ for (const scenario of cancelScenarios) {
 
     const form = await openAssetForEditing(page, scenario.kind);
 
-    const originalRow = await form.row.ariaSnapshot();
-
-    await form.serialNumber.fill(`CANCEL-${Date.now()}`);
-
-    await form.barcode.fill(`CA${Date.now()}`);
+    const originalRow = form.originalRowSnapshot;
+    const originalForm = await snapshotEditForm(form.dialog);
+    const timestamp = Date.now();
+    const changedBarcode = `CA${timestamp}`;
+    const changedSerial = `CANCEL-${timestamp}`;
+    await form.barcode.fill(changedBarcode);
+    await expect(form.barcode).toHaveValue(changedBarcode);
+    await form.serialNumber.fill(changedSerial);
+    await expect(form.serialNumber).toHaveValue(changedSerial);
+    if (await form.serialReasonLabel.isVisible()) {
+      await expect(form.barcodeAfterSerialChange).toHaveValue(changedBarcode);
+    } else {
+      await expect(form.barcode).toHaveValue(changedBarcode);
+    }
 
     await form.description.fill("Unsaved automation changes");
 
@@ -576,7 +600,10 @@ for (const scenario of cancelScenarios) {
     );
 
     expect(await form.row.ariaSnapshot()).toBe(originalRow);
-
+    const reopened = await openEditDialog(page, form.asset);
+    expect(await snapshotEditForm(reopened.dialog)).toEqual(originalForm);
+    await reopened.cancelButton.click();
+    await expect(reopened.dialog).toBeHidden();
     expect(writes).toHaveLength(0);
   });
 }
@@ -598,9 +625,11 @@ test("Admin - AL-ED-18 - Verify edit form reset on reopening", async ({
 
     const original = await snapshotEditForm(form.dialog);
 
-    await form.serialNumber.fill(`RESET-${Date.now()}`);
-
-    await form.barcode.fill(`RE${Date.now()}`);
+    const timestamp = Date.now();
+    await form.barcode.fill(`RE${timestamp}`);
+    await expect(form.barcode).toHaveValue(`RE${timestamp}`);
+    await form.serialNumber.fill(`RESET-${timestamp}`);
+    await expect(form.serialNumber).toHaveValue(`RESET-${timestamp}`);
 
     await form.description.fill("This change must be discarded");
 

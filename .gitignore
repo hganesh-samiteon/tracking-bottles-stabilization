@@ -18,3 +18,6 @@ node_modules/
 # Temporary automation execution logs
 /asset-edit-*.txt
 /asset-filter-*.txt
+/asset-export-*.txt
+/asset-import-*.txt
+/asset-barcode-*.txt
