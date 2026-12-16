@@ -32,3 +32,13 @@ node_modules/
 /product-*.txt
 /customer-*.txt
 /vendor-*.txt
+# Local diagnostic and execution logs
+/*-results.txt
+/*-inspection.txt
+/*-audit.txt
+
+# Local authentication and test artifacts
+.env
+playwright/.auth/
+test-results/
+playwright-report/
