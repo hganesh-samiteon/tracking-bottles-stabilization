@@ -287,6 +287,15 @@ const cancelScenarios: {
 ];
 
 for (const scenario of cancelScenarios) {
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Admin
+ * Module: Asset Bulk Upload
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Allow only the narrowly scoped Bulk Upload preview request; persistent upload and unrelated writes remain blocked.
+ */
   test(`Admin - ${scenario.id} - ${scenario.name}`, async ({ page }) => {
     const { blockedWrites, previewRequests } =
       await protectBulkUploadRequests(page);
@@ -369,6 +378,15 @@ const replacementScenarios: {
 ];
 
 for (const scenario of replacementScenarios) {
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Admin
+ * Module: Asset Bulk Upload
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Allow only the narrowly scoped Bulk Upload preview request; persistent upload and unrelated writes remain blocked.
+ */
   test(`Admin - ${scenario.id} - Replace ${scenario.firstKind} with ${scenario.secondKind}`, async ({
     page,
   }) => {
@@ -444,6 +462,15 @@ for (const scenario of replacementScenarios) {
 // Upload another file from Preview
 // ==========================================
 
+/**
+ * Test ID: BU-RS-06
+ * Role: Admin
+ * Module: Asset Bulk Upload
+ * Objective: Verify Upload another file from Preview using the explicit actions and assertions in this test.
+ * Steps: Follow the BU-RS-06 - Upload another file from Preview flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Allow only the narrowly scoped Bulk Upload preview request; persistent upload and unrelated writes remain blocked.
+ */
 test("Admin - BU-RS-06 - Upload another file from Preview", async ({
   page,
 }) => {
@@ -507,6 +534,15 @@ test("Admin - BU-RS-06 - Upload another file from Preview", async ({
 // Back to Asset List
 // ==========================================
 
+/**
+ * Test ID: BU-RS-07
+ * Role: Admin
+ * Module: Asset Bulk Upload
+ * Objective: Verify Back to Asset List from Preview using the explicit actions and assertions in this test.
+ * Steps: Follow the BU-RS-07 - Back to Asset List from Preview flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Allow only the narrowly scoped Bulk Upload preview request; persistent upload and unrelated writes remain blocked.
+ */
 test("Admin - BU-RS-07 - Back to Asset List from Preview", async ({ page }) => {
   test.setTimeout(60000);
 
@@ -563,6 +599,15 @@ test("Admin - BU-RS-07 - Back to Asset List from Preview", async ({ page }) => {
 // Replace invalid Preview with valid workbook
 // ==========================================
 
+/**
+ * Test ID: BU-RS-08
+ * Role: Admin
+ * Module: Asset Bulk Upload
+ * Objective: Verify Replace invalid preview with valid workbook using the explicit actions and assertions in this test.
+ * Steps: Follow the BU-RS-08 - Replace invalid preview with valid workbook flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Allow only the narrowly scoped Bulk Upload preview request; persistent upload and unrelated writes remain blocked.
+ */
 test("Admin - BU-RS-08 - Replace invalid preview with valid workbook", async ({
   page,
 }) => {

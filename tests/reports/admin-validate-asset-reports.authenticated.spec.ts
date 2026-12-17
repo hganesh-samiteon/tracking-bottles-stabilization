@@ -147,6 +147,15 @@ async function query(p: Page, q: string) {
     (u) => (u.searchParams.get("search") ?? "") === q,
   );
 }
+/**
+ * Test ID: REP-01
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-01 - Report navigation using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-01 - Report navigation flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-01 - Report navigation", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -163,6 +172,15 @@ test("Admin - REP-01 - Report navigation", async ({ page: p }) =>
           .getByRole("button", { name: n, exact: true }),
       ).toBeVisible();
   }));
+/**
+ * Test ID: REP-02
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-02 - Headers and default controls using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-02 - Headers and default controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-02 - Headers and default controls", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -196,6 +214,15 @@ test("Admin - REP-02 - Headers and default controls", async ({ page: p }) =>
       main(p).getByRole("button", { name: "Export", exact: true }),
     ).toBeDisabled();
   }));
+/**
+ * Test ID: REP-03
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-03 - Inventory counts and API mapping using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-03 - Inventory counts and API mapping flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-03 - Inventory counts and API mapping", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -208,6 +235,15 @@ test("Admin - REP-03 - Inventory counts and API mapping", async ({ page: p }) =>
       expect(Object.values(a.counts).reduce((x, y) => x + y, 0)).toBe(a.total);
     }
   }));
+/**
+ * Test ID: REP-04
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-04 - Branch filter using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-04 - Branch filter flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-04 - Branch filter", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -217,6 +253,15 @@ test("Admin - REP-04 - Branch filter", async ({ page: p }) =>
     expect(f.items.every((x) => x.branchId === a.branchId)).toBe(true);
     await verify(p, f);
   }));
+/**
+ * Test ID: REP-05
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-05 - Type filter using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-05 - Type filter flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-05 - Type filter", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -226,6 +271,15 @@ test("Admin - REP-05 - Type filter", async ({ page: p }) =>
     expect(f.items.every((x) => x.typeId === a.typeId)).toBe(true);
     await verify(p, f);
   }));
+/**
+ * Test ID: REP-06
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-06 - Product code search using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-06 - Product code search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-06 - Product code search", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -236,6 +290,15 @@ test("Admin - REP-06 - Product code search", async ({ page: p }) =>
     expect(f.items.every((x) => x.productCode === a.productCode)).toBe(true);
     await verify(p, f);
   }));
+/**
+ * Test ID: REP-07
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-07 - Invalid search and reset using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-07 - Invalid search and reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-07 - Invalid search and reset", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -263,6 +326,15 @@ test("Admin - REP-07 - Invalid search and reset", async ({ page: p }) =>
       d.pagination.total,
     );
   }));
+/**
+ * Test ID: REP-08
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-08 - Pagination forward and back using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-08 - Pagination forward and back flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-08 - Pagination forward and back", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -286,6 +358,15 @@ test("Admin - REP-08 - Pagination forward and back", async ({ page: p }) =>
     );
     await verify(p, back);
   }));
+/**
+ * Test ID: REP-09
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-09 - Page sizes using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-09 - Page sizes flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-09 - Page sizes", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -300,6 +381,15 @@ test("Admin - REP-09 - Page sizes", async ({ page: p }) =>
       await verify(p, f);
     }
   }));
+/**
+ * Test ID: REP-10
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-10 - Positive and zero count drill-down controls using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-10 - Positive and zero count drill-down controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-10 - Positive and zero count drill-down controls", async ({
   page: p,
 }) =>

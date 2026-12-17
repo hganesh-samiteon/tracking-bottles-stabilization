@@ -128,6 +128,15 @@ async function select(p: Page, c: Locator, label: string) {
   await expect(o).toBeVisible();
   await o.click();
 }
+/**
+ * Test ID: REP-17
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-17 - Vendor report navigation and defaults using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-17 - Vendor report navigation and defaults flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-17 - Vendor report navigation and defaults", async ({
   page: p,
 }) =>
@@ -142,6 +151,15 @@ test("Admin - REP-17 - Vendor report navigation and defaults", async ({
       main(p).getByRole("button", { name: "Export", exact: true }),
     ).toBeDisabled();
   }));
+/**
+ * Test ID: REP-18
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-18 - Delivery API and UI mapping using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-18 - Delivery API and UI mapping flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-18 - Delivery API and UI mapping", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -161,6 +179,15 @@ test("Admin - REP-18 - Delivery API and UI mapping", async ({ page: p }) =>
       }
     }
   }));
+/**
+ * Test ID: REP-19
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-19 - Vendor search, branch filter and restoration using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-19 - Vendor search, branch filter and restoration flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-19 - Vendor search, branch filter and restoration", async ({
   page: p,
 }) =>
@@ -216,6 +243,15 @@ test("Admin - REP-19 - Vendor search, branch filter and restoration", async ({
     await select(p, combo(p, 1), "All Branches");
     await verify(p, d);
   }));
+/**
+ * Test ID: REP-20
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-20 - Lost and damage tabs using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-20 - Lost and damage tabs flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-20 - Lost and damage tabs", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);

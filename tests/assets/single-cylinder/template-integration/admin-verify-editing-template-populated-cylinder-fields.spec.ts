@@ -1,6 +1,15 @@
 import { test, expect } from "@playwright/test";
 import { changeTemplateDropdown, openAddAssetForm, validateCylinderTemplateFields, type CylinderAssetTemplate } from "../../../../helpers/cylinder-form.helper";
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Single Cylinder
+ * Objective: Verify verify editing template-populated Cylinder fields using the explicit actions and assertions in this test.
+ * Steps: Follow the verify editing template-populated Cylinder fields flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - verify editing template-populated Cylinder fields", async ({
   page,
 }) => {

@@ -4,6 +4,15 @@ test.use({
   authRole: "admin",
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: RBAC
+ * Objective: Verify inspect Asset Address Transfer using the explicit actions and assertions in this test.
+ * Steps: Follow the inspect Asset Address Transfer flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - inspect Asset Address Transfer", async ({ page }) => {
   await page.goto("/dashboard");
 

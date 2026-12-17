@@ -1,5 +1,14 @@
 import { test, expect } from "@playwright/test";
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Assets
+ * Objective: Verify verify authenticated Assets access using the explicit actions and assertions in this test.
+ * Steps: Follow the verify authenticated Assets access flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - verify authenticated Assets access", async ({ page }) => {
   console.log("\n========== AUTHENTICATION REUSE ==========");
 
@@ -77,6 +86,15 @@ const assetStatusCases = [
 ];
 
 for (const status of assetStatusCases) {
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Admin
+ * Module: Assets
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
   test(`Admin - validate Asset Status filter - ${status}`, async ({ page }) => {
     await page.goto("/dashboard");
 

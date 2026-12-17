@@ -189,6 +189,15 @@ async function size(p: Page, n: number) {
   return d;
 }
 
+/**
+ * Test ID: VEN-01
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-01 - Vendor List navigation and controls using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-01 - Vendor List navigation and controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-01 - Vendor List navigation and controls", async ({
   page: p,
 }) =>
@@ -213,6 +222,15 @@ test("Admin - VEN-01 - Vendor List navigation and controls", async ({
       ).toBeEnabled();
     await expect(combo(p)).toBeEnabled();
   }));
+/**
+ * Test ID: VEN-02
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-02 - API/UI consistency, summary counts and sync date using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-02 - API/UI consistency, summary counts and sync date flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-02 - API/UI consistency, summary counts and sync date", async ({
   page: p,
 }) =>
@@ -243,6 +261,15 @@ test("Admin - VEN-02 - API/UI consistency, summary counts and sync date", async 
     );
     expect(snap).toContain(`Last Synced At: ${date}`);
   }));
+/**
+ * Test ID: VEN-03
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-03 - Vendor name search using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-03 - Vendor name search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-03 - Vendor name search", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -258,6 +285,15 @@ test("Admin - VEN-03 - Vendor name search", async ({ page: p }) =>
       ),
     ).toBe(true);
   }));
+/**
+ * Test ID: VEN-04
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-04 - Invalid search using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-04 - Invalid search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-04 - Invalid search", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -265,6 +301,15 @@ test("Admin - VEN-04 - Invalid search", async ({ page: p }) =>
     expect(d.pagination.total).toBe(0);
     expect(d.customers).toHaveLength(0);
   }));
+/**
+ * Test ID: VEN-05
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-05 - Search reset using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-05 - Search reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-05 - Search reset", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -275,6 +320,15 @@ test("Admin - VEN-05 - Search reset", async ({ page: p }) =>
       d.customers.map((c) => c.id),
     );
   }));
+/**
+ * Test ID: VEN-06
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-06 - Next page and return using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-06 - Next page and return flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-06 - Next page and return", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -289,6 +343,15 @@ test("Admin - VEN-06 - Next page and return", async ({ page: p }) =>
       d.customers.map((c) => c.id),
     );
   }));
+/**
+ * Test ID: VEN-07
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-07 - Last page boundaries using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-07 - Last page boundaries flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-07 - Last page boundaries", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -313,6 +376,15 @@ test("Admin - VEN-07 - Last page boundaries", async ({ page: p }) =>
     );
     await validate(p, restored);
   }));
+/**
+ * Test ID: VEN-08
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-08 - Page size options and reset using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-08 - Page size options and reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-08 - Page size options and reset", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);

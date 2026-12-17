@@ -216,11 +216,29 @@ function noWrites(w: Awaited<ReturnType<typeof protectAssetEditRequests>>) {
   expect(w).toHaveLength(0);
 }
 
+/**
+ * Test ID: ORD-01
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify ORD-01 - Order List accessibility using the explicit actions and assertions in this test.
+ * Steps: Follow the ORD-01 - Order List accessibility flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - ORD-01 - Order List accessibility", async ({ page: p }) => {
   const { writes } = await open(p);
   await expect(p).toHaveURL(/view=Order\+List/);
   noWrites(writes);
 });
+/**
+ * Test ID: ORD-02
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify ORD-02 - Table headers, actions and summary using the explicit actions and assertions in this test.
+ * Steps: Follow the ORD-02 - Table headers, actions and summary flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - ORD-02 - Table headers, actions and summary", async ({
   page: p,
 }) => {
@@ -252,6 +270,15 @@ test("Admin - ORD-02 - Table headers, actions and summary", async ({
     );
   noWrites(writes);
 });
+/**
+ * Test ID: ORD-03
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify ORD-03 - Order listing API and UI consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the ORD-03 - Order listing API and UI consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - ORD-03 - Order listing API and UI consistency", async ({
   page: p,
 }) => {
@@ -260,6 +287,15 @@ test("Admin - ORD-03 - Order listing API and UI consistency", async ({
   await validate(p, data);
   noWrites(writes);
 });
+/**
+ * Test ID: ORD-04
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify ORD-04 - Search by order number using the explicit actions and assertions in this test.
+ * Steps: Follow the ORD-04 - Search by order number flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - ORD-04 - Search by order number", async ({ page: p }) => {
   const { data, writes } = await open(p);
   const target = data.orders[0];
@@ -272,6 +308,15 @@ test("Admin - ORD-04 - Search by order number", async ({ page: p }) => {
     );
   noWrites(writes);
 });
+/**
+ * Test ID: ORD-05
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify ORD-05 - Search by customer using the explicit actions and assertions in this test.
+ * Steps: Follow the ORD-05 - Search by customer flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - ORD-05 - Search by customer", async ({ page: p }) => {
   const { data, writes } = await open(p);
   const target = data.orders.find(
@@ -285,12 +330,30 @@ test("Admin - ORD-05 - Search by customer", async ({ page: p }) => {
     expect(orderFor(o)?.toLowerCase()).toContain(name.toLowerCase());
   noWrites(writes);
 });
+/**
+ * Test ID: ORD-06
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify ORD-06 - Invalid order search using the explicit actions and assertions in this test.
+ * Steps: Follow the ORD-06 - Invalid order search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - ORD-06 - Invalid order search", async ({ page: p }) => {
   const { writes } = await open(p);
   const found = await query(p, `AUTO-NO-ORDER-${Date.now()}`);
   expect(found.pagination.total).toBe(0);
   noWrites(writes);
 });
+/**
+ * Test ID: ORD-07
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify ORD-07 - Clear search and restore orders using the explicit actions and assertions in this test.
+ * Steps: Follow the ORD-07 - Clear search and restore orders flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - ORD-07 - Clear search and restore orders", async ({
   page: p,
 }) => {
@@ -301,6 +364,15 @@ test("Admin - ORD-07 - Clear search and restore orders", async ({
   expect(restored.pagination.page).toBe(1);
   noWrites(writes);
 });
+/**
+ * Test ID: ORD-08
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify ORD-08 - Order status filters using the explicit actions and assertions in this test.
+ * Steps: Follow the ORD-08 - Order status filters flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - ORD-08 - Order status filters", async ({ page: p }) => {
   const { writes } = await open(p);
   for (const status of [
@@ -319,6 +391,15 @@ test("Admin - ORD-08 - Order status filters", async ({ page: p }) => {
   }
   noWrites(writes);
 });
+/**
+ * Test ID: ORD-09
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify ORD-09 - Order type, delivery and branch filters using the explicit actions and assertions in this test.
+ * Steps: Follow the ORD-09 - Order type, delivery and branch filters flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - ORD-09 - Order type, delivery and branch filters", async ({
   page: p,
 }) => {
@@ -375,6 +456,15 @@ test("Admin - ORD-09 - Order type, delivery and branch filters", async ({
   for (const o of filtered.orders) expect(o.warehouse?.id).toBe(branch.id);
   noWrites(writes);
 });
+/**
+ * Test ID: ORD-10
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify ORD-10 - Pagination next and previous using the explicit actions and assertions in this test.
+ * Steps: Follow the ORD-10 - Pagination next and previous flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - ORD-10 - Pagination next and previous", async ({ page: p }) => {
   const { data, writes } = await open(p);
   expect(data.pagination.totalPages).toBeGreaterThan(1);

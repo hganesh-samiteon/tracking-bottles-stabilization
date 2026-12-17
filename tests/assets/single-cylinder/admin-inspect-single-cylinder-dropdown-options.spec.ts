@@ -1,6 +1,15 @@
 import { test, expect } from "@playwright/test";
-import { openAddAssetForm, type CylinderAssetTemplate } from "../../../helpers/cylinder-form.helper";
+import { openAddAssetForm} from "../../../helpers/cylinder-form.helper";
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Single Cylinder
+ * Objective: Verify inspect Single Cylinder dropdown options using the explicit actions and assertions in this test.
+ * Steps: Follow the inspect Single Cylinder dropdown options flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - inspect Single Cylinder dropdown options", async ({ page }) => {
   const dialog = await openAddAssetForm(page);
 

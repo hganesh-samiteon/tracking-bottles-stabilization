@@ -105,6 +105,15 @@ async function mapping(p: Page, d: Audit) {
     ]);
   }
 }
+/**
+ * Test ID: REP-21
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-21 - Scan report navigation and defaults using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-21 - Scan report navigation and defaults flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-21 - Scan report navigation and defaults", async ({
   page: p,
 }) =>
@@ -127,6 +136,15 @@ test("Admin - REP-21 - Scan report navigation and defaults", async ({
       "All Order Types",
     );
   }));
+/**
+ * Test ID: REP-22
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-22 - Audit summary arithmetic and user mapping using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-22 - Audit summary arithmetic and user mapping flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-22 - Audit summary arithmetic and user mapping", async ({
   page: p,
 }) =>
@@ -141,6 +159,15 @@ test("Admin - REP-22 - Audit summary arithmetic and user mapping", async ({
     await totals(p, d);
     await mapping(p, d);
   }));
+/**
+ * Test ID: REP-23
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-23 - Scan group consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-23 - Scan group consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-23 - Scan group consistency", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -162,6 +189,15 @@ test("Admin - REP-23 - Scan group consistency", async ({ page: p }) =>
     }
     await mapping(p, d);
   }));
+/**
+ * Test ID: REP-24
+ * Role: Admin
+ * Module: Reports
+ * Objective: Verify REP-24 - Page size and order type controls using the explicit actions and assertions in this test.
+ * Steps: Follow the REP-24 - Page size and order type controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - REP-24 - Page size and order type controls", async ({
   page: p,
 }) =>

@@ -7,6 +7,15 @@ test.use({
 // Scope baseline test: Checks a driver's profile and
 // warehouse-scoped dashboard API response without
 // enforcing uncertain warehouse policy.
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Driver
+ * Module: Dashboard
+ * Objective: Verify Driver dashboard warehouse scope - baseline using the explicit actions and assertions in this test.
+ * Steps: Follow the Driver dashboard warehouse scope - baseline flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Driver dashboard warehouse scope - baseline", async ({ page }) => {
   // Reuse saved Driver authentication.
   await page.goto("/dashboard");

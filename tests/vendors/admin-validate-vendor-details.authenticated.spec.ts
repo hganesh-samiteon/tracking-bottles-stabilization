@@ -282,6 +282,15 @@ async function primary(p: Page, c: Customer) {
   ])
     if (value) await expect(a).toContainText(value);
 }
+/**
+ * Test ID: VEN-09
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-09 - Vendor Details navigation using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-09 - Vendor Details navigation flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-09 - Vendor Details navigation", async ({ page: p }) =>
   safe(p, async () => {
     const { c, m } = await detail(p, "individual");
@@ -291,6 +300,15 @@ test("Admin - VEN-09 - Vendor Details navigation", async ({ page: p }) =>
     ).toBeVisible();
     await expect(search(p)).toBeHidden();
   }));
+/**
+ * Test ID: VEN-10
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-10 - Individual identity and API consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-10 - Individual identity and API consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-10 - Individual identity and API consistency", async ({
   page: p,
 }) =>
@@ -316,6 +334,15 @@ test("Admin - VEN-10 - Individual identity and API consistency", async ({
       await expect(main(p).getByRole("article")).toHaveCount(0);
     }
   }));
+/**
+ * Test ID: VEN-11
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-11 - Company identity and API consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-11 - Company identity and API consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-11 - Company identity and API consistency", async ({
   page: p,
 }) =>
@@ -325,6 +352,15 @@ test("Admin - VEN-11 - Company identity and API consistency", async ({
     expect(c.companyType).toBe("COMPANY");
     await identity(p, c, listed);
   }));
+/**
+ * Test ID: VEN-12
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-12 - Contact information and missing values using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-12 - Contact information and missing values flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-12 - Contact information and missing values", async ({
   page: p,
 }) =>
@@ -337,11 +373,29 @@ test("Admin - VEN-12 - Contact information and missing values", async ({
     const b = await detail(p, "company");
     await contact(p, b.c);
   }));
+/**
+ * Test ID: VEN-13
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-13 - Primary address consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-13 - Primary address consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-13 - Primary address consistency", async ({ page: p }) =>
   safe(p, async () => {
     const { c } = await detail(p, "company");
     await primary(p, c);
   }));
+/**
+ * Test ID: VEN-14
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-14 - Child address and location consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-14 - Child address and location consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-14 - Child address and location consistency", async ({
   page: p,
 }) =>
@@ -366,6 +420,15 @@ test("Admin - VEN-14 - Child address and location consistency", async ({
         ).toBeVisible();
     }
   }));
+/**
+ * Test ID: VEN-15
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-15 - Read-only controls using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-15 - Read-only controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-15 - Read-only controls", async ({ page: p }) =>
   safe(p, async () => {
     const { m } = await detail(p, "individual");
@@ -381,6 +444,15 @@ test("Admin - VEN-15 - Read-only controls", async ({ page: p }) =>
         .getByRole("button", { name: "Vendor List", exact: true }),
     ).toBeVisible();
   }));
+/**
+ * Test ID: VEN-16
+ * Role: Admin
+ * Module: Vendors
+ * Objective: Verify VEN-16 - Back navigation and list restoration using the explicit actions and assertions in this test.
+ * Steps: Follow the VEN-16 - Back navigation and list restoration flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - VEN-16 - Back navigation and list restoration", async ({
   page: p,
 }) =>

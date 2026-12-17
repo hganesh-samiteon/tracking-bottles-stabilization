@@ -13,6 +13,15 @@ type PalletTemplate = {
   active: boolean;
 };
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Pallet
+ * Objective: Verify validate Pallet Template dropdown and API consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the validate Pallet Template dropdown and API consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - validate Pallet Template dropdown and API consistency", async ({
   page,
 }) => {

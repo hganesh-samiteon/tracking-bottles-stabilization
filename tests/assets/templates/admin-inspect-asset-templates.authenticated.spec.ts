@@ -30,6 +30,15 @@ async function inspectControls(page: Page) {
     );
 }
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Asset Templates
+ * Objective: Verify Inspect Asset Templates management using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect Asset Templates management flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect Asset Templates management", async ({ page }) => {
   test.setTimeout(120000);
 

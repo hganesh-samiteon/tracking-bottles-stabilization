@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 import {
   fillSingleCylinderForm,
-  type CylinderAssetTemplate,
 } from "../../../helpers/cylinder-form.helper";
 test.use({
   serviceWorkers: "block",
@@ -32,6 +31,15 @@ const untouchedDateCases = [
 ] as const;
 
 for (const scenario of untouchedDateCases) {
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Admin
+ * Module: Single Cylinder
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
   test(`Admin - validate untouched Cylinder date - ${scenario.field}`, async ({
     page,
   }) => {

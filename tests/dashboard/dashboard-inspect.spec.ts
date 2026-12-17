@@ -5,7 +5,21 @@ test.use({
 });
 
 // Inspection test: Records dashboard headings, links, buttons, and visible text.
-test("Inspect Branch Manager dashboard", async ({ page }) => {
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Branch Manager
+ * Module: Dashboard
+ * Objective: Verify Inspect Branch Manager dashboard using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect Branch Manager dashboard flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
+test(
+  "Inspect Branch Manager dashboard",
+  {
+    tag: ["@functional", "@regression", "@smoke", "@branch-manager", "@ui"],
+  },
+  async ({ page }) => {
   await page.goto("/dashboard");
 
   await expect(page).toHaveURL(/\/dashboard/);
@@ -39,4 +53,5 @@ test("Inspect Branch Manager dashboard", async ({ page }) => {
   console.log("\n========== VISIBLE PAGE TEXT ==========");
 
   console.log((await page.locator("body").innerText()).slice(0, 4000));
-});
+  },
+);

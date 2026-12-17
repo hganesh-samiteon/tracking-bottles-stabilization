@@ -207,6 +207,15 @@ async function closeDialog(p: Page) {
     await expect(d).toBeHidden();
   }
 }
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify Inspect truck creation and branch options using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect truck creation and branch options flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect truck creation and branch options", async ({ page: p }) =>
   inspect(p, async () => {
     await open(p);
@@ -227,6 +236,15 @@ test("Admin - Inspect truck creation and branch options", async ({ page: p }) =>
     await p.keyboard.press("Escape");
     await closeDialog(p);
   }));
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify Inspect empty truck information and order assignment using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect empty truck information and order assignment flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect empty truck information and order assignment", async ({
   page: p,
 }) =>
@@ -263,6 +281,15 @@ test("Admin - Inspect empty truck information and order assignment", async ({
     await p.waitForTimeout(1500);
     await snapshot(p, "ASSIGN ORDERS EMPTY TRUCK");
   }));
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify Inspect available loaded truck and manifest using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect available loaded truck and manifest flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect available loaded truck and manifest", async ({
   page: p,
 }) =>
@@ -275,6 +302,15 @@ test("Admin - Inspect available loaded truck and manifest", async ({
     expect(t).toBeDefined();
     await detail(p, t!);
   }));
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify Inspect assigned in-transit truck operations using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect assigned in-transit truck operations flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect assigned in-transit truck operations", async ({
   page: p,
 }) =>
@@ -289,6 +325,15 @@ test("Admin - Inspect assigned in-transit truck operations", async ({
     expect(t).toBeDefined();
     await detail(p, t!);
   }));
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify Inspect assigned available truck and eligible orders using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect assigned available truck and eligible orders flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect assigned available truck and eligible orders", async ({
   page: p,
 }) =>

@@ -116,6 +116,15 @@ async function inspectListing(page: Page, label: string) {
   }
 }
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify Inspect Orders listing and filters using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect Orders listing and filters flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect Orders listing and filters", async ({ page }) => {
   test.setTimeout(120000);
   const writes = await protectAssetEditRequests(page);

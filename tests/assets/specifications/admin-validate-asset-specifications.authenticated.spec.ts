@@ -315,6 +315,15 @@ async function update(page: Page, kind: Kind, data: Data, writes: Writes) {
   expect(w.payload).toEqual(expect.objectContaining(expected));
 }
 
+/**
+ * Test ID: AS-01
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-01 - Screen and tabs using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-01 - Screen and tabs flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-01 - Screen and tabs", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   for (const kind of kinds) {
@@ -323,6 +332,15 @@ test("Admin - AS-01 - Screen and tabs", async ({ page }) => {
   }
   expect(writes).toHaveLength(0);
 });
+/**
+ * Test ID: AS-02
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-02 - Manufacturer API and table using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-02 - Manufacturer API and table flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-02 - Manufacturer API and table", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await validateList(
@@ -332,6 +350,15 @@ test("Admin - AS-02 - Manufacturer API and table", async ({ page }) => {
   );
   expect(writes).toHaveLength(0);
 });
+/**
+ * Test ID: AS-03
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-03 - Manufacturer search and reset using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-03 - Manufacturer search and reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-03 - Manufacturer search and reset", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   const data = await openSection(page, "Manufacturer");
@@ -356,6 +383,15 @@ test("Admin - AS-03 - Manufacturer search and reset", async ({ page }) => {
   await validateList(page, "Manufacturer", data);
   expect(writes).toHaveLength(0);
 });
+/**
+ * Test ID: AS-04
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-04 - Manufacturer create and cancel using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-04 - Manufacturer create and cancel flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-04 - Manufacturer create and cancel", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await openSection(page, "Manufacturer");
@@ -367,16 +403,43 @@ test("Admin - AS-04 - Manufacturer create and cancel", async ({ page }) => {
   await expect(f.dialog).toBeHidden();
   expect(writes).toHaveLength(0);
 });
+/**
+ * Test ID: AS-05
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-05 - Manufacturer mandatory name using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-05 - Manufacturer mandatory name flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-05 - Manufacturer mandatory name", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await openSection(page, "Manufacturer");
   await mandatory(page, "Manufacturer", writes);
 });
+/**
+ * Test ID: AS-06
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-06 - Manufacturer creation payload using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-06 - Manufacturer creation payload flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The captured request payload matches the asserted contract; the intercepted request is not a persistent application change.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-06 - Manufacturer creation payload", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await openSection(page, "Manufacturer");
   await creation(page, "Manufacturer", writes);
 });
+/**
+ * Test ID: AS-07
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-07 - Manufacturer edit and update using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-07 - Manufacturer edit and update flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-07 - Manufacturer edit and update", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await update(
@@ -386,30 +449,84 @@ test("Admin - AS-07 - Manufacturer edit and update", async ({ page }) => {
     writes,
   );
 });
+/**
+ * Test ID: AS-08
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-08 - Capacity API and table using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-08 - Capacity API and table flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-08 - Capacity API and table", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await validateList(page, "Capacity", await openSection(page, "Capacity"));
   expect(writes).toHaveLength(0);
 });
+/**
+ * Test ID: AS-09
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-09 - Capacity mandatory fields using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-09 - Capacity mandatory fields flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-09 - Capacity mandatory fields", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await openSection(page, "Capacity");
   await mandatory(page, "Capacity", writes);
 });
+/**
+ * Test ID: AS-10
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-10 - Capacity creation payload using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-10 - Capacity creation payload flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The captured request payload matches the asserted contract; the intercepted request is not a persistent application change.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-10 - Capacity creation payload", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await openSection(page, "Capacity");
   await creation(page, "Capacity", writes);
 });
+/**
+ * Test ID: AS-11
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-11 - Capacity edit and update using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-11 - Capacity edit and update flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-11 - Capacity edit and update", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await update(page, "Capacity", await openSection(page, "Capacity"), writes);
 });
+/**
+ * Test ID: AS-12
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-12 - Valve API and table using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-12 - Valve API and table flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-12 - Valve API and table", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await validateList(page, "Valve", await openSection(page, "Valve"));
   expect(writes).toHaveLength(0);
 });
+/**
+ * Test ID: AS-13
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-13 - Valve mandatory fields and creation payload using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-13 - Valve mandatory fields and creation payload flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The captured request payload matches the asserted contract; the intercepted request is not a persistent application change.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-13 - Valve mandatory fields and creation payload", async ({
   page,
 }) => {
@@ -418,6 +535,15 @@ test("Admin - AS-13 - Valve mandatory fields and creation payload", async ({
   await mandatory(page, "Valve", writes);
   await creation(page, "Valve", writes);
 });
+/**
+ * Test ID: AS-14
+ * Role: Admin
+ * Module: Asset Specifications
+ * Objective: Verify AS-14 - Valve edit and update using the explicit actions and assertions in this test.
+ * Steps: Follow the AS-14 - Valve edit and update flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - AS-14 - Valve edit and update", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   await update(page, "Valve", await openSection(page, "Valve"), writes);

@@ -273,6 +273,15 @@ async function primary(p: Page, c: Customer) {
   ])
     if (value) await expect(a).toContainText(value);
 }
+/**
+ * Test ID: CUS-11
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-11 - Customer Details navigation using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-11 - Customer Details navigation flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-11 - Customer Details navigation", async ({ page: p }) =>
   safe(p, async () => {
     const { c, m } = await detail(p, "individual");
@@ -282,6 +291,15 @@ test("Admin - CUS-11 - Customer Details navigation", async ({ page: p }) =>
     ).toBeVisible();
     await expect(search(p)).toBeHidden();
   }));
+/**
+ * Test ID: CUS-12
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-12 - Individual identity and API consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-12 - Individual identity and API consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-12 - Individual identity and API consistency", async ({
   page: p,
 }) =>
@@ -291,6 +309,15 @@ test("Admin - CUS-12 - Individual identity and API consistency", async ({
     expect(c.companyType).toBe("PERSON");
     await identity(p, c, listed);
   }));
+/**
+ * Test ID: CUS-13
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-13 - Company identity and API consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-13 - Company identity and API consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-13 - Company identity and API consistency", async ({
   page: p,
 }) =>
@@ -300,6 +327,15 @@ test("Admin - CUS-13 - Company identity and API consistency", async ({
     expect(c.companyType).toBe("COMPANY");
     await identity(p, c, listed);
   }));
+/**
+ * Test ID: CUS-14
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-14 - Contact information and missing values using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-14 - Contact information and missing values flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-14 - Contact information and missing values", async ({
   page: p,
 }) =>
@@ -312,11 +348,29 @@ test("Admin - CUS-14 - Contact information and missing values", async ({
     const b = await detail(p, "company");
     await contact(p, b.c);
   }));
+/**
+ * Test ID: CUS-15
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-15 - Primary address consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-15 - Primary address consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-15 - Primary address consistency", async ({ page: p }) =>
   safe(p, async () => {
     const { c } = await detail(p, "company");
     await primary(p, c);
   }));
+/**
+ * Test ID: CUS-16
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-16 - Child address and location consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-16 - Child address and location consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-16 - Child address and location consistency", async ({
   page: p,
 }) =>
@@ -341,6 +395,15 @@ test("Admin - CUS-16 - Child address and location consistency", async ({
         ).toBeVisible();
     }
   }));
+/**
+ * Test ID: CUS-17
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-17 - Read-only controls using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-17 - Read-only controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-17 - Read-only controls", async ({ page: p }) =>
   safe(p, async () => {
     const { m } = await detail(p, "individual");
@@ -356,6 +419,15 @@ test("Admin - CUS-17 - Read-only controls", async ({ page: p }) =>
         .getByRole("button", { name: "Customer List", exact: true }),
     ).toBeVisible();
   }));
+/**
+ * Test ID: CUS-18
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-18 - Back navigation and list restoration using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-18 - Back navigation and list restoration flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-18 - Back navigation and list restoration", async ({
   page: p,
 }) =>

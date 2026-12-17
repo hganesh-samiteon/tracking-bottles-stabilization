@@ -30,6 +30,15 @@ for (const roleCase of assetRoleCases) {
   test.describe(`${roleCase.role} Assets RBAC`, () => {
     test.use({ authRole: roleCase.authRole });
 
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Parameterized; each case uses the role stated by its scenario data (Admin, Branch Manager, Driver)
+ * Module: Assets
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
     test(`${roleCase.role} - verify Assets RBAC permissions`, async ({
       page,
     }) => {

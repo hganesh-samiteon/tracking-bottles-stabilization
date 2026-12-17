@@ -26,6 +26,15 @@ const roles = [
 
 for (const user of roles) {
   // Parameterized login test: Runs the login and dashboard-navigation check for this configured role.
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Parameterized; each case uses the role stated by its scenario data (Branch Manager, Admin, Driver, SuperAdmin)
+ * Module: Authentication
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Keep this scenario read-only or limited to local authentication state; do not make persistent business-data changes.
+ */
   test(`${user.role} should be able to sign in`, async ({ page }) => {
     const loginPage = new LoginPage(page);
 

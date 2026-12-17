@@ -6,6 +6,15 @@ test.use({
   serviceWorkers: "block",
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Pallet
+ * Objective: Verify inspect Create Pallet Template form using the explicit actions and assertions in this test.
+ * Steps: Follow the inspect Create Pallet Template form flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - inspect Create Pallet Template form", async ({ page }) => {
   const blockedWrites: string[] = [];
 
@@ -43,7 +52,12 @@ test("Admin - inspect Create Pallet Template form", async ({ page }) => {
   await createTemplateButton.click();
 
   // 4. Verify Template form navigation
-  const templateDialog = page.getByRole("dialog");
+  const templateDialog = page.getByRole("dialog").filter({
+    has: page.getByRole("heading", {
+      name: "Create Asset Template",
+      exact: true,
+    }),
+  });
 
   await expect(templateDialog).toBeVisible();
 
@@ -224,34 +238,45 @@ test("Admin - inspect Create Pallet Template form", async ({ page }) => {
   // 19. Cancel without saving
   await cancelButton.click();
 
-  await expect(
-    page.getByRole("heading", {
-      name: "Create Asset Template",
-      exact: true,
-    }),
-  ).not.toBeVisible();
+  await expect(templateDialog).toBeHidden();
 
   // 20. Inspect destination after Cancel
   console.log("\n========== STATE AFTER CANCEL ==========");
 
-  const remainingDialog = page.getByRole("dialog");
+  const createPalletDialog = page.getByRole("dialog").filter({
+    has: page.getByRole("heading", {
+      name: "Create Pallet",
+      exact: true,
+    }),
+  });
 
-  if (await remainingDialog.isVisible()) {
-    console.log(await remainingDialog.ariaSnapshot());
+  if (await createPalletDialog.isVisible()) {
+    await expect(
+      createPalletDialog.getByRole("heading", {
+        name: "Create Pallet",
+        exact: true,
+      }),
+    ).toBeVisible();
 
-    const remainingCancel = remainingDialog.getByRole("button", {
+    console.log(await createPalletDialog.ariaSnapshot());
+
+    const palletCancel = createPalletDialog.getByRole("button", {
       name: "Cancel",
       exact: true,
     });
 
-    if (await remainingCancel.isVisible()) {
-      await remainingCancel.click();
-    }
+    await expect(palletCancel).toBeVisible();
+    await expect(palletCancel).toBeEnabled();
+    await palletCancel.click();
+
+    await expect(createPalletDialog).toBeHidden();
   } else {
-    console.log("Template dialog closed");
+    console.log("Create Pallet dialog already closed");
+    await expect(createPalletDialog).toBeHidden();
   }
 
-  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await expect(templateDialog).toBeHidden();
+  await expect(createPalletDialog).toBeHidden();
 
   // 21. Ensure no write requests occurred
   expect(blockedWrites).toHaveLength(0);

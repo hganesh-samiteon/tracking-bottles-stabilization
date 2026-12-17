@@ -6,6 +6,15 @@ test.use({
   serviceWorkers: "block",
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Asset Bulk Upload
+ * Objective: Verify inspect Bulk Upload initial form using the explicit actions and assertions in this test.
+ * Steps: Follow the inspect Bulk Upload initial form flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Allow only the narrowly scoped Bulk Upload preview request; persistent upload and unrelated writes remain blocked.
+ */
 test("Admin - inspect Bulk Upload initial form", async ({ page }) => {
   const blockedWrites: string[] = [];
 

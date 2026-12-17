@@ -156,6 +156,15 @@ async function deliveryLabels(p: Page, d: Summary, range: string) {
   await expect(chart(p, 3)).toBeVisible();
   for (const b of t.buckets) await expect(chart(p, 3)).toContainText(b.label);
 }
+/**
+ * Test ID: DASH-01
+ * Role: Admin
+ * Module: Dashboard
+ * Objective: Verify DASH-01 - Navigation and defaults using the explicit actions and assertions in this test.
+ * Steps: Follow the DASH-01 - Navigation and defaults flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - DASH-01 - Navigation and defaults", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -173,6 +182,15 @@ test("Admin - DASH-01 - Navigation and defaults", async ({ page: p }) =>
     for (const i of [1, 2])
       await expect(combo(p, i)).toContainText("Last 7 Days");
   }));
+/**
+ * Test ID: DASH-02
+ * Role: Admin
+ * Module: Dashboard
+ * Objective: Verify DASH-02 - Order summary API mapping using the explicit actions and assertions in this test.
+ * Steps: Follow the DASH-02 - Order summary API mapping flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - DASH-02 - Order summary API mapping", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -181,6 +199,15 @@ test("Admin - DASH-02 - Order summary API mapping", async ({ page: p }) =>
     );
     await orderMapping(p, d);
   }));
+/**
+ * Test ID: DASH-03
+ * Role: Admin
+ * Module: Dashboard
+ * Objective: Verify DASH-03 - Delivery trend arithmetic and labels using the explicit actions and assertions in this test.
+ * Steps: Follow the DASH-03 - Delivery trend arithmetic and labels flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - DASH-03 - Delivery trend arithmetic and labels", async ({
   page: p,
 }) =>
@@ -197,6 +224,15 @@ test("Admin - DASH-03 - Delivery trend arithmetic and labels", async ({
     }
     await deliveryLabels(p, d, "7d");
   }));
+/**
+ * Test ID: DASH-04
+ * Role: Admin
+ * Module: Dashboard
+ * Objective: Verify DASH-04 - Delivery range switching using the explicit actions and assertions in this test.
+ * Steps: Follow the DASH-04 - Delivery range switching flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - DASH-04 - Delivery range switching", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -210,6 +246,15 @@ test("Admin - DASH-04 - Delivery range switching", async ({ page: p }) =>
       await expect(combo(p, 1)).toContainText("Last 7 Days");
     }
   }));
+/**
+ * Test ID: DASH-05
+ * Role: Admin
+ * Module: Dashboard
+ * Objective: Verify DASH-05 - Asset trend arithmetic and legend using the explicit actions and assertions in this test.
+ * Steps: Follow the DASH-05 - Asset trend arithmetic and legend flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - DASH-05 - Asset trend arithmetic and legend", async ({
   page: p,
 }) =>
@@ -236,6 +281,15 @@ test("Admin - DASH-05 - Asset trend arithmetic and legend", async ({
       ).toBeVisible();
     await expect(chart(p, 0)).toBeVisible();
   }));
+/**
+ * Test ID: DASH-06
+ * Role: Admin
+ * Module: Dashboard
+ * Objective: Verify DASH-06 - Asset range switching using the explicit actions and assertions in this test.
+ * Steps: Follow the DASH-06 - Asset range switching flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - DASH-06 - Asset range switching", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -252,6 +306,15 @@ test("Admin - DASH-06 - Asset range switching", async ({ page: p }) =>
       console.log("ASSET RANGE:", r, "API TOTAL:", t.total);
     }
   }));
+/**
+ * Test ID: DASH-07
+ * Role: Admin
+ * Module: Dashboard
+ * Objective: Verify DASH-07 - Cylinder fill and product breakdown using the explicit actions and assertions in this test.
+ * Steps: Follow the DASH-07 - Cylinder fill and product breakdown flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - DASH-07 - Cylinder fill and product breakdown", async ({
   page: p,
 }) =>
@@ -265,6 +328,15 @@ test("Admin - DASH-07 - Cylinder fill and product breakdown", async ({
     );
     await fillMapping(p, d);
   }));
+/**
+ * Test ID: DASH-08
+ * Role: Admin
+ * Module: Dashboard
+ * Objective: Verify DASH-08 - Branch filtering and restoration using the explicit actions and assertions in this test.
+ * Steps: Follow the DASH-08 - Branch filtering and restoration flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - DASH-08 - Branch filtering and restoration", async ({
   page: p,
 }) =>

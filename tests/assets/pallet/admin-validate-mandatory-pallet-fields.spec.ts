@@ -42,6 +42,15 @@ const scenarios: {
 ];
 
 for (const scenario of scenarios) {
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Admin
+ * Module: Pallet
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
   test(`Admin - ${scenario.id} - Missing ${scenario.field}`, async ({
     page,
   }) => {

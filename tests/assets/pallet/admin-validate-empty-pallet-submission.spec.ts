@@ -6,6 +6,15 @@ test.use({
   serviceWorkers: "block",
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Pallet
+ * Objective: Verify validate empty Pallet form submission using the explicit actions and assertions in this test.
+ * Steps: Follow the validate empty Pallet form submission flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - validate empty Pallet form submission", async ({ page }) => {
   const capturedPayloads: unknown[] = [];
   const blockedWrites: string[] = [];

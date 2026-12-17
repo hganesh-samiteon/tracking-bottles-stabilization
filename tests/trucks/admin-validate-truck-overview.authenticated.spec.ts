@@ -174,6 +174,15 @@ async function changeSize(p: Page, n: number) {
   await expect(size(p)).toContainText(String(n));
 }
 
+/**
+ * Test ID: TRK-01
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-01 - Truck Overview navigation and controls using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-01 - Truck Overview navigation and controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-01 - Truck Overview navigation and controls", async ({
   page: p,
 }) =>
@@ -190,6 +199,15 @@ test("Admin - TRK-01 - Truck Overview navigation and controls", async ({
     );
     await expect(size(p)).toContainText("20");
   }));
+/**
+ * Test ID: TRK-02
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-02 - Fleet table headers and API/UI consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-02 - Fleet table headers and API/UI consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-02 - Fleet table headers and API/UI consistency", async ({
   page: p,
 }) =>
@@ -208,6 +226,15 @@ test("Admin - TRK-02 - Fleet table headers and API/UI consistency", async ({
     expect(new Set(d.trucks.map((t) => t.id)).size).toBe(d.trucks.length);
     await validate(p, d.trucks.slice(0, 20));
   }));
+/**
+ * Test ID: TRK-03
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-03 - Fleet summary and status counts using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-03 - Fleet summary and status counts flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-03 - Fleet summary and status counts", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -244,12 +271,30 @@ test("Admin - TRK-03 - Fleet summary and status counts", async ({ page: p }) =>
     }
     await fleetCount(p, c.total);
   }));
+/**
+ * Test ID: TRK-04
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-04 - Truck number search using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-04 - Truck number search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-04 - Truck number search", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
     const q = d.trucks[0].truckNumber;
     await find(p, q, matching(d, q));
   }));
+/**
+ * Test ID: TRK-05
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-05 - Plate and VIN search using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-05 - Plate and VIN search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-05 - Plate and VIN search", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -258,6 +303,15 @@ test("Admin - TRK-05 - Plate and VIN search", async ({ page: p }) =>
     for (const q of [t!.plateNumber!, t!.vin!])
       await find(p, q, matching(d, q));
   }));
+/**
+ * Test ID: TRK-06
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-06 - Branch search using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-06 - Branch search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-06 - Branch search", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -265,6 +319,15 @@ test("Admin - TRK-06 - Branch search", async ({ page: p }) =>
     expect(q).toBeTruthy();
     await find(p, q!, matching(d, q!));
   }));
+/**
+ * Test ID: TRK-07
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-07 - Invalid search and reset using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-07 - Invalid search and reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-07 - Invalid search and reset", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -272,6 +335,15 @@ test("Admin - TRK-07 - Invalid search and reset", async ({ page: p }) =>
     await find(p, q, []);
     await find(p, "", d.trucks);
   }));
+/**
+ * Test ID: TRK-08
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-08 - Page sizes and multi-page navigation using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-08 - Page sizes and multi-page navigation flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-08 - Page sizes and multi-page navigation", async ({
   page: p,
 }) =>

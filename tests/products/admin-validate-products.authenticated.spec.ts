@@ -191,12 +191,30 @@ async function dateText(p: Page, date: string) {
   );
 }
 
+/**
+ * Test ID: PRD-01
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-01 - Product List navigation using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-01 - Product List navigation flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-01 - Product List navigation", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
     expect(new URL(p.url()).searchParams.get("view")).toBe("Product List");
     expect(new URL(p.url()).searchParams.get("section")).toBe("Products");
   }));
+/**
+ * Test ID: PRD-02
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-02 - Table headers and controls using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-02 - Table headers and controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-02 - Table headers and controls", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -213,12 +231,30 @@ test("Admin - PRD-02 - Table headers and controls", async ({ page: p }) =>
     );
     await expect(combo(p)).toBeVisible();
   }));
+/**
+ * Test ID: PRD-03
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-03 - API and UI row consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-03 - API and UI row consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-03 - API and UI row consistency", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
     await verifyRows(p, d.products);
     expect(new Set(d.products.map((x) => x.id)).size).toBe(d.products.length);
   }));
+/**
+ * Test ID: PRD-04
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-04 - Result count and pagination metadata using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-04 - Result count and pagination metadata flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-04 - Result count and pagination metadata", async ({
   page: p,
 }) =>
@@ -229,12 +265,30 @@ test("Admin - PRD-04 - Result count and pagination metadata", async ({
     expect(d.pagination.totalPages).toBe(Math.ceil(d.pagination.total / 20));
     await expect.poll(() => count(p)).toBe(d.pagination.total);
   }));
+/**
+ * Test ID: PRD-05
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-05 - Product name search using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-05 - Product name search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-05 - Product name search", async ({ page: p }) =>
   safe(p, async () => {
     const d = await completeCatalog(p);
     const q = d.products[0].name;
     await find(p, q, matches(d, q));
   }));
+/**
+ * Test ID: PRD-06
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-06 - SKU search using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-06 - SKU search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-06 - SKU search", async ({ page: p }) =>
   safe(p, async () => {
     const d = await completeCatalog(p);
@@ -242,6 +296,15 @@ test("Admin - PRD-06 - SKU search", async ({ page: p }) =>
     expect(q).toBeTruthy();
     await find(p, q, matches(d, q));
   }));
+/**
+ * Test ID: PRD-07
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-07 - Invalid search and result count using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-07 - Invalid search and result count flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-07 - Invalid search and result count", async ({ page: p }) =>
   safe(p, async () => {
     await completeCatalog(p);
@@ -253,6 +316,15 @@ test("Admin - PRD-07 - Invalid search and result count", async ({ page: p }) =>
       })
       .toBe(0);
   }));
+/**
+ * Test ID: PRD-08
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-08 - Search reset using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-08 - Search reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-08 - Search reset", async ({ page: p }) =>
   safe(p, async () => {
     const d = await completeCatalog(p);
@@ -260,6 +332,15 @@ test("Admin - PRD-08 - Search reset", async ({ page: p }) =>
     await find(p, "", d.products);
     await expect.poll(() => count(p)).toBe(d.pagination.total);
   }));
+/**
+ * Test ID: PRD-09
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-09 - Category search using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-09 - Category search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-09 - Category search", async ({ page: p }) =>
   safe(p, async () => {
     const d = await completeCatalog(p);
@@ -267,6 +348,15 @@ test("Admin - PRD-09 - Category search", async ({ page: p }) =>
     expect(q).toBeTruthy();
     await find(p, q!, matches(d, q!));
   }));
+/**
+ * Test ID: PRD-10
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-10 - Pagination boundaries using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-10 - Pagination boundaries flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-10 - Pagination boundaries", async ({ page: p }) =>
   safe(p, async () => {
     const d = await completeCatalog(p);
@@ -287,6 +377,15 @@ test("Admin - PRD-10 - Pagination boundaries", async ({ page: p }) =>
       ),
     );
   }));
+/**
+ * Test ID: PRD-11
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-11 - Page size options using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-11 - Page size options flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-11 - Page size options", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -302,6 +401,15 @@ test("Admin - PRD-11 - Page size options", async ({ page: p }) =>
     ]);
     await p.keyboard.press("Escape");
   }));
+/**
+ * Test ID: PRD-12
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-12 - Page size changes and reset using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-12 - Page size changes and reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-12 - Page size changes and reset", async ({ page: p }) =>
   safe(p, async () => {
     const initial = await completeCatalog(p);
@@ -313,6 +421,15 @@ test("Admin - PRD-12 - Page size changes and reset", async ({ page: p }) =>
       await expect(combo(p)).toContainText(String(n));
     }
   }));
+/**
+ * Test ID: PRD-13
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-13 - Last synchronization date using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-13 - Last synchronization date flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-13 - Last synchronization date", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -321,6 +438,15 @@ test("Admin - PRD-13 - Last synchronization date", async ({ page: p }) =>
       .poll(() => main(p).ariaSnapshot())
       .toContain(`Last Synced At: ${date}`);
   }));
+/**
+ * Test ID: PRD-14
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-14 - Product identity and mapping API using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-14 - Product identity and mapping API flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-14 - Product identity and mapping API", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -332,6 +458,15 @@ test("Admin - PRD-14 - Product identity and mapping API", async ({ page: p }) =>
       expect(x.assetType?.id ?? null).toBe(x.assetTypeId);
     }
   }));
+/**
+ * Test ID: PRD-15
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-15 - Pricing and inventory API numeric fields using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-15 - Pricing and inventory API numeric fields flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-15 - Pricing and inventory API numeric fields", async ({
   page: p,
 }) =>
@@ -350,6 +485,15 @@ test("Admin - PRD-15 - Pricing and inventory API numeric fields", async ({
       }
     }
   }));
+/**
+ * Test ID: PRD-16
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-16 - Inventory summary API consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-16 - Inventory summary API consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-16 - Inventory summary API consistency", async ({
   page: p,
 }) =>
@@ -363,6 +507,15 @@ test("Admin - PRD-16 - Inventory summary API consistency", async ({
       d.products.filter((x) => Number(x.inventory.qtyAvailable) > 0).length,
     );
   }));
+/**
+ * Test ID: PRD-17
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-17 - Sync availability and read-only listing using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-17 - Sync availability and read-only listing flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-17 - Sync availability and read-only listing", async ({
   page: p,
 }) =>
@@ -379,6 +532,15 @@ test("Admin - PRD-17 - Sync availability and read-only listing", async ({
         .filter({ visible: true }),
     ).toHaveCount(0); /* Never click Sync: it may modify external data. */
   }));
+/**
+ * Test ID: PRD-18
+ * Role: Admin
+ * Module: Products
+ * Objective: Verify PRD-18 - Product catalog navigation restoration using the explicit actions and assertions in this test.
+ * Steps: Follow the PRD-18 - Product catalog navigation restoration flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - PRD-18 - Product catalog navigation restoration", async ({
   page: p,
 }) =>

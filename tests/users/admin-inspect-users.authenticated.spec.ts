@@ -5,6 +5,15 @@ import { protectAssetEditRequests } from "../../helpers/asset-edit.helper";
 test.use({ serviceWorkers: "block" });
 test.setTimeout(120000);
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Users
+ * Objective: Verify Inspect Users module using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect Users module flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect Users module", async ({ page }) => {
   const writes = await protectAssetEditRequests(page);
   const main = page.getByRole("main");

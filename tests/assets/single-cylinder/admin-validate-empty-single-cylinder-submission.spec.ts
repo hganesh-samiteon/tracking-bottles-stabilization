@@ -1,6 +1,15 @@
 import { test, expect } from "@playwright/test";
-import { openAddAssetForm, type CylinderAssetTemplate } from "../../../helpers/cylinder-form.helper";
+import { openAddAssetForm} from "../../../helpers/cylinder-form.helper";
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Single Cylinder
+ * Objective: Verify validate empty Single Cylinder submission using the explicit actions and assertions in this test.
+ * Steps: Follow the validate empty Single Cylinder submission flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - validate empty Single Cylinder submission", async ({ page }) => {
   const dialog = await openAddAssetForm(page);
 

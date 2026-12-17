@@ -1,44 +1,39 @@
-
-# Playwright
+# Dependencies and local build output
 node_modules/
+coverage/
+
+# Playwright runtime output
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/screenshots/
+/videos/
+/traces/
+*.trace
+*.trace.zip
+*.webm
 
-# Environment variables
+# Local credentials and environment files
 .env
 .env.*
 !.env.example
 
-# Playwright authentication state
-/playwright/.auth/
-
-# Temporary automation execution logs
-/asset-edit-*.txt
-/asset-filter-*.txt
-/asset-export-*.txt
-/asset-import-*.txt
-/asset-barcode-*.txt
-/asset-template-*.txt
-/asset-specification-*.txt
-/asset-classification-*.txt
-/rental-rate-*.txt
-/order-*.txt
-/return-*.txt
-/order-*.txt
-/return-*.txt
-/product-*.txt
-/customer-*.txt
-/vendor-*.txt
-# Local diagnostic and execution logs
-/*-results.txt
-/*-inspection.txt
-/*-audit.txt
-
-# Local authentication and test artifacts
-.env
-playwright/.auth/
-test-results/
-playwright-report/
+# Local logs and temporary work files
+*.log
+*-results.txt
+*-inspection.txt
+*-audit.txt
+*-debug.txt
+*.tmp
+*.bak
+*.swp
+*.scratch
+*.tmp.ps1
+*.scratch.ps1
+*.tmp.json
+*.scratch.json
+*-scratch.json
+/refactoring-*.zip
+/*-batch*.zip

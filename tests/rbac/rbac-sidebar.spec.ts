@@ -27,6 +27,15 @@ const roles = [
 
 for (const user of roles) {
   // Parameterized sidebar test: Logs in for this configured role and records visible, navigable sidebar menu items.
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Parameterized; each case uses the role stated by its scenario data (SuperAdmin, Branch Manager, Admin, Driver)
+ * Module: RBAC
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
   test(`${user.role} - inspect sidebar navigation`, async ({ page }) => {
     const loginPage = new LoginPage(page);
 
@@ -84,6 +93,15 @@ for (const user of roles) {
 }
 
 // Restricted-route test: Signs in as a driver and inspects direct URL access to user, warehouse, rental-rate, and report screens.
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Driver
+ * Module: RBAC
+ * Objective: Verify inspect direct access to restricted screens using the explicit actions and assertions in this test.
+ * Steps: Follow the inspect direct access to restricted screens flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Driver - inspect direct access to restricted screens", async ({
   page,
 }) => {
@@ -143,6 +161,15 @@ test("Driver - inspect direct access to restricted screens", async ({
 });
 
 // Restricted-route test: Signs in as a branch manager and inspects direct URL access to the Reports screen.
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Branch Manager
+ * Module: RBAC
+ * Objective: Verify inspect direct access to Reports using the explicit actions and assertions in this test.
+ * Steps: Follow the inspect direct access to Reports flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Branch Manager - inspect direct access to Reports", async ({ page }) => {
   const loginPage = new LoginPage(page);
 

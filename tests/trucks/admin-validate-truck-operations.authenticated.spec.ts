@@ -123,8 +123,6 @@ async function open(p: Page): Promise<Fleet> {
   return data;
 }
 
-const statusLabel = (s: string) =>
-  s === "ON_TRIP" ? "In Transit" : s.charAt(0) + s.slice(1).toLowerCase();
 function choose(f: Fleet, predicate: (t: Truck) => boolean): Truck {
   const t = f.trucks.find(predicate);
   expect(t, "Required truck fixture exists").toBeDefined();
@@ -248,6 +246,15 @@ async function assignment(p: Page) {
     submit: d.getByRole("button", { name: /^Assign (?:Orders|\d+ Orders?)$/ }),
   };
 }
+/**
+ * Test ID: TRK-17
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-17 - Assignment dialog and defaults using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-17 - Assignment dialog and defaults flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-17 - Assignment dialog and defaults", async ({ page: p }) =>
   safe(p, async () => {
     const { d, orders, row, submit, t } = await assignment(p);
@@ -271,6 +278,15 @@ test("Admin - TRK-17 - Assignment dialog and defaults", async ({ page: p }) =>
       await expect(row(o)).toBeVisible();
     }
   }));
+/**
+ * Test ID: TRK-18
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-18 - Assignment search and filters using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-18 - Assignment search and filters flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-18 - Assignment search and filters", async ({ page: p }) =>
   safe(p, async () => {
     const { d, orders, row } = await assignment(p);
@@ -296,6 +312,15 @@ test("Admin - TRK-18 - Assignment search and filters", async ({ page: p }) =>
     await d.getByRole("button", { name: "All", exact: true }).click();
     for (const o of orders) await expect(row(o)).toBeVisible();
   }));
+/**
+ * Test ID: TRK-19
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-19 - Locked orders and bulk selection using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-19 - Locked orders and bulk selection flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-19 - Locked orders and bulk selection", async ({ page: p }) =>
   safe(p, async () => {
     const { d, orders, row, submit } = await assignment(p);
@@ -316,6 +341,15 @@ test("Admin - TRK-19 - Locked orders and bulk selection", async ({ page: p }) =>
     await expect(submit).toBeEnabled();
     for (const o of locked) await expect(row(o)).toBeDisabled();
   }));
+/**
+ * Test ID: TRK-20
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-20 - Assignment request payload blocked using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-20 - Assignment request payload blocked flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The captured request payload matches the asserted contract; the intercepted request is not a persistent application change.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-20 - Assignment request payload blocked", async ({
   page: p,
 }) =>
@@ -350,6 +384,15 @@ test("Admin - TRK-20 - Assignment request payload blocked", async ({
     },
     1,
   ));
+/**
+ * Test ID: TRK-21
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-21 - Assigned orders API consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-21 - Assigned orders API consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-21 - Assigned orders API consistency", async ({ page: p }) =>
   safe(p, async () => {
     const { orders, t } = await operational(p, assigned);
@@ -384,6 +427,15 @@ test("Admin - TRK-21 - Assigned orders API consistency", async ({ page: p }) =>
       main(p).getByRole("button", { name: "Assign Orders", exact: true }),
     ).toHaveCount(0);
   }));
+/**
+ * Test ID: TRK-22
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-22 - Loaded asset API consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-22 - Loaded asset API consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-22 - Loaded asset API consistency", async ({ page: p }) =>
   safe(p, async () => {
     const { assets } = await operational(p, loaded);
@@ -417,6 +469,15 @@ test("Admin - TRK-22 - Loaded asset API consistency", async ({ page: p }) =>
         ).toBeVisible();
     }
   }));
+/**
+ * Test ID: TRK-23
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-23 - Manifest and generation eligibility using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-23 - Manifest and generation eligibility flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-23 - Manifest and generation eligibility", async ({
   page: p,
 }) =>
@@ -439,6 +500,15 @@ test("Admin - TRK-23 - Manifest and generation eligibility", async ({
       main(p).getByRole("button", { name: "Generate Manifest", exact: true }),
     ).toBeDisabled();
   }));
+/**
+ * Test ID: TRK-24
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-24 - Cancel and restore navigation using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-24 - Cancel and restore navigation flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-24 - Cancel and restore navigation", async ({ page: p }) =>
   safe(p, async () => {
     const { d, orders, row } = await assignment(p);

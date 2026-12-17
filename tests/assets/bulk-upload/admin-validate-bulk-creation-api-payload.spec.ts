@@ -81,6 +81,15 @@ const scenarios: {
 ];
 
 for (const scenario of scenarios) {
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Admin
+ * Module: Asset Bulk Upload
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Allow only the narrowly scoped Bulk Upload preview request; persistent upload and unrelated writes remain blocked.
+ */
   test(`Admin - ${scenario.id} - ${scenario.name}`, async ({ page }) => {
     test.setTimeout(60000);
 

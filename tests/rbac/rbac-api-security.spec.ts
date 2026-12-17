@@ -21,6 +21,15 @@ async function openAuthenticatedDashboard(page: Page, role: AuthRole) {
 test.describe("Driver API - inspect protected API endpoints", () => {
   test.use({ authRole: "driver" });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Driver
+ * Module: RBAC
+ * Objective: Verify inspect protected API endpoints using the explicit actions and assertions in this test.
+ * Steps: Follow the inspect protected API endpoints flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
   test("Driver - inspect protected API endpoints", async ({ page }) => {
     await openAuthenticatedDashboard(page, "driver");
 
@@ -69,6 +78,15 @@ test.describe("Driver API - inspect protected API endpoints", () => {
 test.describe("Admin API - discover Reports API endpoints", () => {
   test.use({ authRole: "admin" });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: RBAC
+ * Objective: Verify discover Reports API endpoints using the explicit actions and assertions in this test.
+ * Steps: Follow the discover Reports API endpoints flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
   test("Admin - discover Reports API endpoints", async ({ page }) => {
     await openAuthenticatedDashboard(page, "admin");
 
@@ -99,6 +117,15 @@ test.describe("Admin API - discover Reports API endpoints", () => {
 test.describe("Driver API - inspect Reports-related API access", () => {
   test.use({ authRole: "driver" });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Driver
+ * Module: RBAC
+ * Objective: Verify inspect Reports-related API access using the explicit actions and assertions in this test.
+ * Steps: Follow the inspect Reports-related API access flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
   test("Driver - inspect Reports-related API access", async ({ page }) => {
     await openAuthenticatedDashboard(page, "driver");
 
@@ -162,6 +189,15 @@ test.describe("Driver API - inspect Reports-related API access", () => {
 test.describe("Driver API - inspect assigned warehouse", () => {
   test.use({ authRole: "driver" });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Driver
+ * Module: RBAC
+ * Objective: Verify inspect assigned warehouse using the explicit actions and assertions in this test.
+ * Steps: Follow the inspect assigned warehouse flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
   test("Driver - inspect assigned warehouse", async ({ page }) => {
     await openAuthenticatedDashboard(page, "driver");
 
@@ -206,6 +242,15 @@ test.describe("Driver API - inspect assigned warehouse", () => {
 test.describe("Driver API - verify dashboard warehouse filtering", () => {
   test.use({ authRole: "driver" });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Driver
+ * Module: RBAC
+ * Objective: Verify verify dashboard warehouse filtering using the explicit actions and assertions in this test.
+ * Steps: Follow the verify dashboard warehouse filtering flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
   test("Driver - verify dashboard warehouse filtering", async ({ page }) => {
     await openAuthenticatedDashboard(page, "driver");
 

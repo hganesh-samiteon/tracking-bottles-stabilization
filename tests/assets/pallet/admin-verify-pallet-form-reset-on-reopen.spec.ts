@@ -6,6 +6,15 @@ test.use({
   serviceWorkers: "block",
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Pallet
+ * Objective: Verify verify Pallet form reset after Cancel and reopen using the explicit actions and assertions in this test.
+ * Steps: Follow the verify Pallet form reset after Cancel and reopen flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - verify Pallet form reset after Cancel and reopen", async ({
   page,
 }) => {

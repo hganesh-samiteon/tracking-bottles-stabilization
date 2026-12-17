@@ -277,6 +277,15 @@ async function inspectActions(page: Page, label: string) {
   }
 }
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Asset Classification
+ * Objective: Verify Inspect Asset Classification management using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect Asset Classification management flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect Asset Classification management", async ({ page }) => {
   test.setTimeout(120000);
 

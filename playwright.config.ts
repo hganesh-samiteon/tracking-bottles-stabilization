@@ -68,6 +68,16 @@ export default defineConfig({
       testMatch: "**/smoke/example.spec.ts",
       use: { ...devices["Desktop Chrome"] },
     },
+    {
+      name: "diagnostics",
+      testMatch: "**/diagnostics/**/*.spec.ts",
+      grep: /@diagnostic/,
+      use: {
+        ...devices["Desktop Chrome"],
+        storageState: "playwright/.auth/admin.json",
+      },
+      dependencies: ["admin-setup", "super-admin-setup"],
+    },
     // Existing tests with manual login
     // Functional tests using role-based authentication fixtures
     {
@@ -81,6 +91,7 @@ export default defineConfig({
         "**/assets/single-cylinder/**/*.spec.ts",
         "**/assets/pallet/**/*.spec.ts",
         "**/assets/bulk-upload/**/*.spec.ts",
+        "**/diagnostics/**/*.spec.ts",
       ],
 
       use: {
@@ -100,7 +111,10 @@ export default defineConfig({
       name: "authenticated-admin",
 
       testMatch: "**/*.authenticated.spec.ts",
-      testIgnore: "**/assets/single-cylinder/**/*.spec.ts",
+      testIgnore: [
+        "**/assets/single-cylinder/**/*.spec.ts",
+        "**/diagnostics/**/*.spec.ts",
+      ],
 
       use: {
         ...devices["Desktop Chrome"],

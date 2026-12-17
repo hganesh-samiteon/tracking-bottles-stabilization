@@ -19,6 +19,15 @@ type CapturedRequest = {
   payload: unknown;
 };
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Pallet
+ * Objective: Verify validate Pallet Template creation payload using the explicit actions and assertions in this test.
+ * Steps: Follow the validate Pallet Template creation payload flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The captured request payload matches the asserted contract; the intercepted request is not a persistent application change.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - validate Pallet Template creation payload", async ({ page }) => {
   const blockedWrites: CapturedRequest[] = [];
 

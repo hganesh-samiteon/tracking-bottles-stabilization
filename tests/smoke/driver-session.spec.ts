@@ -4,6 +4,15 @@ test.use({
   storageState: "playwright/.auth/driver.json",
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Driver
+ * Module: Smoke
+ * Objective: Verify verify reusable authenticated session using the explicit actions and assertions in this test.
+ * Steps: Follow the verify reusable authenticated session flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep this scenario read-only or limited to local authentication state; do not make persistent business-data changes.
+ */
 test("Driver - verify reusable authenticated session", async ({ page }) => {
   console.log("\n========== DRIVER SESSION REUSE ==========");
 

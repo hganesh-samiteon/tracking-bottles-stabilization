@@ -14,6 +14,15 @@ test.use({
   acceptDownloads: true,
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Assets
+ * Objective: Verify Inspect Asset List Export functionality using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect Asset List Export functionality flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect Asset List Export functionality", async ({ page }) => {
   test.setTimeout(120000);
 

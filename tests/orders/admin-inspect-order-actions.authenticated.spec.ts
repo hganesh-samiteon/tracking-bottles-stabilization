@@ -62,20 +62,6 @@ const text = (m: Locator, value: string) =>
   m.getByText(value, { exact: true }).filter({ visible: true }).first();
 const btn = (m: Locator, name: string) =>
   m.getByRole("button", { name, exact: true });
-const pretty = (s: string) =>
-  s
-    .toLowerCase()
-    .split("_")
-    .map((w) => w[0].toUpperCase() + w.slice(1))
-    .join(" ");
-const delivery = (o: Order) =>
-  o.deliveryType === "SELF_PICKUP"
-    ? o.orderType === "customer_order"
-      ? "Self Pickup"
-      : "Pickup"
-    : o.orderType === "customer_order"
-      ? "Doorstep Delivery"
-      : "Delivery";
 const isGet = (r: Response, path: string) => {
   const u = new URL(r.url());
   return (
@@ -270,14 +256,41 @@ async function edit(p: Page, number: string, partial = false) {
   return { m, order };
 }
 
+/**
+ * Test ID: DIAG-01
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify DIAG-01 - Out For Delivery edit loading using the explicit actions and assertions in this test.
+ * Steps: Follow the DIAG-01 - Out For Delivery edit loading flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("DIAG-01 - Out For Delivery edit loading", async ({ page: p }) =>
   guarded(p, async () => {
     await edit(p, "HOU/INT/00611");
   }));
+/**
+ * Test ID: DIAG-02
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify DIAG-02 - Partial Delivered edit using the explicit actions and assertions in this test.
+ * Steps: Follow the DIAG-02 - Partial Delivered edit flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("DIAG-02 - Partial Delivered edit", async ({ page: p }) =>
   guarded(p, async () => {
     await edit(p, "", true);
   }));
+/**
+ * Test ID: DIAG-03
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify DIAG-03 - Delivery failure dialog using the explicit actions and assertions in this test.
+ * Steps: Follow the DIAG-03 - Delivery failure dialog flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("DIAG-03 - Delivery failure dialog", async ({ page: p }) =>
   guarded(p, async () => {
     const { m } = await openDetail(p, "HOU/INT/00611");
@@ -288,6 +301,15 @@ test("DIAG-03 - Delivery failure dialog", async ({ page: p }) =>
     await snapshot(p, "delivery-failure-dialog");
     // No submission; context is discarded at end of test.
   }));
+/**
+ * Test ID: DIAG-04
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify DIAG-04 - Export and Sync controls using the explicit actions and assertions in this test.
+ * Steps: Follow the DIAG-04 - Export and Sync controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("DIAG-04 - Export and Sync controls", async ({ page: p }) =>
   guarded(p, async () => {
     await openList(p);
@@ -313,6 +335,15 @@ test("DIAG-04 - Export and Sync controls", async ({ page: p }) =>
     }
     // No confirmation or Sync click.
   }));
+/**
+ * Test ID: DIAG-05
+ * Role: Admin
+ * Module: Orders
+ * Objective: Verify DIAG-05 - Planned Date calendar using the explicit actions and assertions in this test.
+ * Steps: Follow the DIAG-05 - Planned Date calendar flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("DIAG-05 - Planned Date calendar", async ({ page: p }) =>
   guarded(p, async () => {
     const { m } = await edit(p, "S201752");

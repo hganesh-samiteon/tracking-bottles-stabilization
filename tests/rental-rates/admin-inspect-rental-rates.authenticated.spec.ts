@@ -195,6 +195,15 @@ async function inspectTabs(page: Page, label: string) {
   }
 }
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Rental Rates
+ * Objective: Verify Inspect Rental Rates management using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect Rental Rates management flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - Inspect Rental Rates management", async ({ page }) => {
   test.setTimeout(120000);
   const writes = await protectAssetEditRequests(page);

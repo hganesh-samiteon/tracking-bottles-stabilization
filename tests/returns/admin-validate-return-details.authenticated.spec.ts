@@ -246,6 +246,15 @@ async function verifyImage(m: Locator, name: string, url: string) {
   console.log("IMAGE LOADED:", name);
 }
 
+/**
+ * Test ID: RET-11
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-11 - Return Details navigation using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-11 - Return Details navigation flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-11 - Return Details navigation", async ({ page: p }) =>
   safe(p, async () => {
     const { m, previousUrl } = await openDetail(p);
@@ -260,6 +269,15 @@ test("Admin - RET-11 - Return Details navigation", async ({ page: p }) =>
     await visibleText(m, "Return Info");
   }));
 
+/**
+ * Test ID: RET-12
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-12 - List and detail API consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-12 - List and detail API consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-12 - List and detail API consistency", async ({ page: p }) =>
   safe(p, async () => {
     const { detail, listed } = await openDetail(p);
@@ -270,6 +288,15 @@ test("Admin - RET-12 - List and detail API consistency", async ({ page: p }) =>
     expect(Array.isArray(detail.photos)).toBe(true);
   }));
 
+/**
+ * Test ID: RET-13
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-13 - Return type and filled status using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-13 - Return type and filled status flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-13 - Return type and filled status", async ({ page: p }) =>
   safe(p, async () => {
     const { m, detail } = await openDetail(p);
@@ -278,6 +305,15 @@ test("Admin - RET-13 - Return type and filled status", async ({ page: p }) =>
     await visibleText(m, title(detail.fillStatus));
   }));
 
+/**
+ * Test ID: RET-14
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-14 - Customer and partner information using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-14 - Customer and partner information flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-14 - Customer and partner information", async ({ page: p }) =>
   safe(p, async () => {
     const { m, detail } = await openDetail(p);
@@ -289,6 +325,15 @@ test("Admin - RET-14 - Customer and partner information", async ({ page: p }) =>
     await visibleText(m, title(detail.customer.partnerType));
   }));
 
+/**
+ * Test ID: RET-15
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-15 - Branch and truck information using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-15 - Branch and truck information flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-15 - Branch and truck information", async ({ page: p }) =>
   safe(p, async () => {
     const { m, detail } = await openDetail(p);
@@ -299,6 +344,15 @@ test("Admin - RET-15 - Branch and truck information", async ({ page: p }) =>
     await visibleText(m, detail.truck.truckNumber);
   }));
 
+/**
+ * Test ID: RET-16
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-16 - Confirmation date and user using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-16 - Confirmation date and user flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-16 - Confirmation date and user", async ({ page: p }) =>
   safe(p, async () => {
     const { m, detail } = await openDetail(p);
@@ -324,6 +378,15 @@ test("Admin - RET-16 - Confirmation date and user", async ({ page: p }) =>
     await visibleText(m, formatted);
   }));
 
+/**
+ * Test ID: RET-17
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-17 - Accepted-by and notes using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-17 - Accepted-by and notes flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-17 - Accepted-by and notes", async ({ page: p }) =>
   safe(p, async () => {
     const { m, detail } = await openDetail(p);
@@ -338,6 +401,15 @@ test("Admin - RET-17 - Accepted-by and notes", async ({ page: p }) =>
     await expect(notesLabel.locator("..")).toContainText(detail.notes || "—");
   }));
 
+/**
+ * Test ID: RET-18
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-18 - Bottle and pallet counts using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-18 - Bottle and pallet counts flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-18 - Bottle and pallet counts", async ({ page: p }) =>
   safe(p, async () => {
     const { m, detail } = await openDetail(p);
@@ -366,6 +438,15 @@ test("Admin - RET-18 - Bottle and pallet counts", async ({ page: p }) =>
     }
   }));
 
+/**
+ * Test ID: RET-19
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-19 - Returned asset table headers using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-19 - Returned asset table headers flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-19 - Returned asset table headers", async ({ page: p }) =>
   safe(p, async () => {
     const { m } = await openDetail(p);
@@ -379,6 +460,15 @@ test("Admin - RET-19 - Returned asset table headers", async ({ page: p }) =>
     ]);
   }));
 
+/**
+ * Test ID: RET-20
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-20 - Returned asset API and UI consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-20 - Returned asset API and UI consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-20 - Returned asset API and UI consistency", async ({
   page: p,
 }) =>
@@ -408,6 +498,15 @@ test("Admin - RET-20 - Returned asset API and UI consistency", async ({
     }
   }));
 
+/**
+ * Test ID: RET-21
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-21 - Signature URL and image loading using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-21 - Signature URL and image loading flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-21 - Signature URL and image loading", async ({ page: p }) =>
   safe(p, async () => {
     const { m, detail } = await openDetail(p);
@@ -417,6 +516,15 @@ test("Admin - RET-21 - Signature URL and image loading", async ({ page: p }) =>
     await verifyImage(m, "Signature", detail.signatureImageUrl!);
   }));
 
+/**
+ * Test ID: RET-22
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-22 - Return photo URL and image loading using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-22 - Return photo URL and image loading flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-22 - Return photo URL and image loading", async ({
   page: p,
 }) =>
@@ -430,6 +538,15 @@ test("Admin - RET-22 - Return photo URL and image loading", async ({
     }
   }));
 
+/**
+ * Test ID: RET-23
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-23 - Associated order and read-only controls using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-23 - Associated order and read-only controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-23 - Associated order and read-only controls", async ({
   page: p,
 }) =>
@@ -457,6 +574,15 @@ test("Admin - RET-23 - Associated order and read-only controls", async ({
     console.log("ASSOCIATED ORDER:", JSON.stringify(detail.order));
   }));
 
+/**
+ * Test ID: RET-24
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-24 - Back navigation and list restoration using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-24 - Back navigation and list restoration flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-24 - Back navigation and list restoration", async ({
   page: p,
 }) =>

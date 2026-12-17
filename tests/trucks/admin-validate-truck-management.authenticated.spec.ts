@@ -210,6 +210,15 @@ const populated = (t: Truck) =>
     t.maxPayloadKg,
   );
 
+/**
+ * Test ID: TRK-09
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-09 - Truck Details navigation and empty state using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-09 - Truck Details navigation and empty state flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-09 - Truck Details navigation and empty state", async ({
   page: p,
 }) =>
@@ -236,6 +245,15 @@ test("Admin - TRK-09 - Truck Details navigation and empty state", async ({
     await expect(search(p)).toBeVisible();
     await expect(table(p)).toBeVisible();
   }));
+/**
+ * Test ID: TRK-10
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-10 - Vehicle identity and registration information using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-10 - Vehicle identity and registration information flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-10 - Vehicle identity and registration information", async ({
   page: p,
 }) =>
@@ -254,6 +272,15 @@ test("Admin - TRK-10 - Vehicle identity and registration information", async ({
       d.getByRole("button", { name: "Edit", exact: true }),
     ).toBeEnabled();
   }));
+/**
+ * Test ID: TRK-11
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-11 - Driver and branch information using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-11 - Driver and branch information flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-11 - Driver and branch information", async ({ page: p }) =>
   safe(p, async () => {
     const f = await open(p);
@@ -276,6 +303,15 @@ test("Admin - TRK-11 - Driver and branch information", async ({ page: p }) =>
     await field(d, "Branch", t.warehouse!.name);
     await field(d, "Status", statusLabel(t.status));
   }));
+/**
+ * Test ID: TRK-12
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-12 - Cylinder capacity and maximum payload using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-12 - Cylinder capacity and maximum payload flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The captured request payload matches the asserted contract; the intercepted request is not a persistent application change.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-12 - Cylinder capacity and maximum payload", async ({
   page: p,
 }) =>
@@ -293,6 +329,15 @@ test("Admin - TRK-12 - Cylinder capacity and maximum payload", async ({
     ])
       await expect(d).toContainText(label);
   }));
+/**
+ * Test ID: TRK-13
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-13 - Add Truck defaults and branch options using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-13 - Add Truck defaults and branch options flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-13 - Add Truck defaults and branch options", async ({
   page: p,
 }) =>
@@ -329,6 +374,15 @@ test("Admin - TRK-13 - Add Truck defaults and branch options", async ({
     await p.keyboard.press("Escape");
     await cancel(d);
   }));
+/**
+ * Test ID: TRK-14
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-14 - Mandatory fields and invalid capacities using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-14 - Mandatory fields and invalid capacities flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-14 - Mandatory fields and invalid capacities", async ({
   page: p,
 }) =>
@@ -373,6 +427,15 @@ test("Admin - TRK-14 - Mandatory fields and invalid capacities", async ({
     }
     await cancel(d);
   }));
+/**
+ * Test ID: TRK-15
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-15 - Truck creation request payload (blocked) using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-15 - Truck creation request payload (blocked) flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The captured request payload matches the asserted contract; the intercepted request is not a persistent application change.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-15 - Truck creation request payload (blocked)", async ({
   page: p,
 }) =>
@@ -429,6 +492,15 @@ test("Admin - TRK-15 - Truck creation request payload (blocked)", async ({
     },
     1,
   ));
+/**
+ * Test ID: TRK-16
+ * Role: Admin
+ * Module: Trucks
+ * Objective: Verify TRK-16 - Status action eligibility and edit availability using the explicit actions and assertions in this test.
+ * Steps: Follow the TRK-16 - Status action eligibility and edit availability flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - TRK-16 - Status action eligibility and edit availability", async ({
   page: p,
 }) =>

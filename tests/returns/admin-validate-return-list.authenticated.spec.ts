@@ -152,6 +152,15 @@ async function safe(p: Page, run: () => Promise<void>) {
     expect(unexpected).toHaveLength(0);
   }
 }
+/**
+ * Test ID: RET-01
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-01 - Return List navigation using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-01 - Return List navigation flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-01 - Return List navigation", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -160,6 +169,15 @@ test("Admin - RET-01 - Return List navigation", async ({ page: p }) =>
       main(p).getByText("Return List", { exact: true }),
     ).toBeVisible();
   }));
+/**
+ * Test ID: RET-02
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-02 - Table headers and controls using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-02 - Table headers and controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-02 - Table headers and controls", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -168,6 +186,15 @@ test("Admin - RET-02 - Table headers and controls", async ({ page: p }) =>
     await expect(search(p)).toBeEnabled();
     await expect(main(p).getByRole("combobox").last()).toContainText("20");
   }));
+/**
+ * Test ID: RET-03
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-03 - Result count and record integrity using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-03 - Result count and record integrity flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-03 - Result count and record integrity", async ({
   page: p,
 }) =>
@@ -200,6 +227,15 @@ test("Admin - RET-03 - Result count and record integrity", async ({
       expect(Number.isFinite(Date.parse(r[7]))).toBe(true);
     }
   }));
+/**
+ * Test ID: RET-04
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-04 - Customer search using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-04 - Customer search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-04 - Customer search", async ({ page: p }) =>
   safe(p, async () => {
     const data = await open(p);
@@ -209,6 +245,15 @@ test("Admin - RET-04 - Customer search", async ({ page: p }) =>
     for (const r of await snapshot(p))
       expect(r[0].toLowerCase()).toContain(value.toLowerCase());
   }));
+/**
+ * Test ID: RET-05
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-05 - Truck search using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-05 - Truck search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-05 - Truck search", async ({ page: p }) =>
   safe(p, async () => {
     const data = await open(p);
@@ -219,6 +264,15 @@ test("Admin - RET-05 - Truck search", async ({ page: p }) =>
     for (const r of await snapshot(p))
       expect(r[4].toLowerCase()).toContain(value!.toLowerCase());
   }));
+/**
+ * Test ID: RET-06
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-06 - Invalid search using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-06 - Invalid search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-06 - Invalid search", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -239,6 +293,15 @@ test("Admin - RET-06 - Invalid search", async ({ page: p }) =>
       })
       .toBe(0);
   }));
+/**
+ * Test ID: RET-07
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-07 - Search reset using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-07 - Search reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-07 - Search reset", async ({ page: p }) =>
   safe(p, async () => {
     const data = await open(p);
@@ -249,6 +312,15 @@ test("Admin - RET-07 - Search reset", async ({ page: p }) =>
     await expect.poll(() => snapshot(p)).toEqual(data);
     await expect.poll(() => count(p)).toBe(total);
   }));
+/**
+ * Test ID: RET-08
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-08 - Matching branch filter using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-08 - Matching branch filter flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-08 - Matching branch filter", async ({ page: p }) =>
   safe(p, async () => {
     const data = await open(p);
@@ -257,6 +329,15 @@ test("Admin - RET-08 - Matching branch filter", async ({ page: p }) =>
     await expect.poll(() => rows(p).count()).toBeGreaterThan(0);
     for (const r of await snapshot(p)) expect(r[3]).toBe(value);
   }));
+/**
+ * Test ID: RET-09
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-09 - Alternative branch and reset using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-09 - Alternative branch and reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-09 - Alternative branch and reset", async ({ page: p }) =>
   safe(p, async () => {
     const data = await open(p);
@@ -286,6 +367,15 @@ test("Admin - RET-09 - Alternative branch and reset", async ({ page: p }) =>
     await expect.poll(() => snapshot(p)).toEqual(data);
     await expect.poll(() => count(p)).toBe(total);
   }));
+/**
+ * Test ID: RET-10
+ * Role: Admin
+ * Module: Returns
+ * Objective: Verify RET-10 - Pagination boundaries using the explicit actions and assertions in this test.
+ * Steps: Follow the RET-10 - Pagination boundaries flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - RET-10 - Pagination boundaries", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);

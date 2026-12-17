@@ -41,6 +41,15 @@ for (const roleCase of truckRoleCases) {
   test.describe(`${roleCase.role} Trucks access`, () => {
     test.use({ authRole: roleCase.authRole });
 
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Parameterized; each case uses the role stated by its scenario data (Admin, Branch Manager, Driver)
+ * Module: RBAC
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
     test(`${roleCase.role} - verify Trucks access and create permission`, async ({
       page,
     }) => {
@@ -129,6 +138,15 @@ for (const roleCase of truckRoleCases) {
   test.describe(`${roleCase.role} Truck row actions`, () => {
     test.use({ authRole: roleCase.authRole });
 
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Parameterized; each case uses the role stated by its scenario data (Admin, Branch Manager, Driver)
+ * Module: RBAC
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
     test(`${roleCase.role} - inspect Truck row actions`, async ({ page }) => {
       await openAuthenticatedDashboard(page, roleCase.role);
 
@@ -223,6 +241,15 @@ for (const roleCase of truckRoleCases) {
   test.describe(`${roleCase.role} Truck status permissions`, () => {
     test.use({ authRole: roleCase.authRole });
 
+/**
+ * Test ID: Each scenario's original ID appears in its generated title and source data
+ * Role: Parameterized; each case uses the role stated by its scenario data (Admin, Branch Manager, Driver)
+ * Module: RBAC
+ * Objective: Exercise each generated case using its scenario data while preserving the original ID, role, inputs, and assertions.
+ * Steps: Apply each scenario data record's role, identifier, description, and inputs to the shared test flow.
+ * Expected Result: Each generated case satisfies the assertions for its declared scenario data; an intercepted request does not imply persistence.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
     test(`${roleCase.role} - verify Truck status update permissions`, async ({
       page,
     }) => {

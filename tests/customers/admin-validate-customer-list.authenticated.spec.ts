@@ -188,6 +188,15 @@ async function size(p: Page, n: number) {
   return d;
 }
 
+/**
+ * Test ID: CUS-01
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-01 - Customer List navigation using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-01 - Customer List navigation flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-01 - Customer List navigation", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -198,6 +207,15 @@ test("Admin - CUS-01 - Customer List navigation", async ({ page: p }) =>
         .getByRole("button", { name: "Customer List", exact: true }),
     ).toBeVisible();
   }));
+/**
+ * Test ID: CUS-02
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-02 - Headers and controls using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-02 - Headers and controls flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-02 - Headers and controls", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -214,12 +232,30 @@ test("Admin - CUS-02 - Headers and controls", async ({ page: p }) =>
       ).toBeEnabled();
     await expect(combo(p)).toBeEnabled();
   }));
+/**
+ * Test ID: CUS-03
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-03 - API and UI consistency using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-03 - API and UI consistency flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-03 - API and UI consistency", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
     expect(d.customers.length).toBeGreaterThan(0);
     await validate(p, d);
   }));
+/**
+ * Test ID: CUS-04
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-04 - Summary counts and sync date using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-04 - Summary counts and sync date flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-04 - Summary counts and sync date", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -247,6 +283,15 @@ test("Admin - CUS-04 - Summary counts and sync date", async ({ page: p }) =>
     );
     expect(snap).toContain(`Last Synced At: ${date}`);
   }));
+/**
+ * Test ID: CUS-05
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-05 - Customer name search using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-05 - Customer name search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-05 - Customer name search", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -260,6 +305,15 @@ test("Admin - CUS-05 - Customer name search", async ({ page: p }) =>
       ),
     ).toBe(true);
   }));
+/**
+ * Test ID: CUS-06
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-06 - Invalid search using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-06 - Invalid search flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The stated validation, access, or boundary behavior matches the assertions; write-sensitive requests remain protected.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-06 - Invalid search", async ({ page: p }) =>
   safe(p, async () => {
     await open(p);
@@ -267,6 +321,15 @@ test("Admin - CUS-06 - Invalid search", async ({ page: p }) =>
     expect(d.pagination.total).toBe(0);
     expect(d.customers).toHaveLength(0);
   }));
+/**
+ * Test ID: CUS-07
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-07 - Search reset using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-07 - Search reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-07 - Search reset", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -277,6 +340,15 @@ test("Admin - CUS-07 - Search reset", async ({ page: p }) =>
       d.customers.map((c) => c.id),
     );
   }));
+/**
+ * Test ID: CUS-08
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-08 - Next page and return using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-08 - Next page and return flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-08 - Next page and return", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -291,6 +363,15 @@ test("Admin - CUS-08 - Next page and return", async ({ page: p }) =>
       d.customers.map((c) => c.id),
     );
   }));
+/**
+ * Test ID: CUS-09
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-09 - Last page boundaries using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-09 - Last page boundaries flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-09 - Last page boundaries", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);
@@ -315,6 +396,15 @@ test("Admin - CUS-09 - Last page boundaries", async ({ page: p }) =>
     );
     await validate(p, restored);
   }));
+/**
+ * Test ID: CUS-10
+ * Role: Admin
+ * Module: Customers
+ * Objective: Verify CUS-10 - Page size options and reset using the explicit actions and assertions in this test.
+ * Steps: Follow the CUS-10 - Page size options and reset flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Preserve the source's network mutation guard; captured or intercepted writes are not persisted.
+ */
 test("Admin - CUS-10 - Page size options and reset", async ({ page: p }) =>
   safe(p, async () => {
     const d = await open(p);

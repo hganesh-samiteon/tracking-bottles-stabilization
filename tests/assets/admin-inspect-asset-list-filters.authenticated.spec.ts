@@ -6,6 +6,15 @@ test.use({
   serviceWorkers: "block",
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Assets
+ * Objective: Verify Inspect all Asset List filters using the explicit actions and assertions in this test.
+ * Steps: Follow the Inspect all Asset List filters flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - Inspect all Asset List filters", async ({ page }) => {
   test.setTimeout(90000);
 

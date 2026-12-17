@@ -6,6 +6,15 @@ test.use({
 });
 
 // Dashboard test: Verifies the branch manager dashboard loads successfully.
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Branch Manager
+ * Module: Dashboard
+ * Objective: Verify Branch Manager dashboard should display correctly using the explicit actions and assertions in this test.
+ * Steps: Follow the Branch Manager dashboard should display correctly flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Branch Manager dashboard should display correctly", async ({ page }) => {
   const dashboardPage = new DashboardPage(page);
 

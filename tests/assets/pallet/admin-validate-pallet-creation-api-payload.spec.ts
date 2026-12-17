@@ -13,6 +13,15 @@ type ReferenceItem = {
   isPallet?: boolean;
 };
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Pallet
+ * Objective: Verify validate Pallet creation API payload using the explicit actions and assertions in this test.
+ * Steps: Follow the validate Pallet creation API payload flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The captured request payload matches the asserted contract; the intercepted request is not a persistent application change.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - validate Pallet creation API payload", async ({ page }) => {
   const capturedPayloads: Record<string, unknown>[] = [];
 

@@ -4,6 +4,15 @@ test.use({
   authRole: "admin",
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: Assets
+ * Objective: Verify verify Asset pagination and inspect filters using the explicit actions and assertions in this test.
+ * Steps: Follow the verify Asset pagination and inspect filters flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - verify Asset pagination and inspect filters", async ({
   page,
 }) => {

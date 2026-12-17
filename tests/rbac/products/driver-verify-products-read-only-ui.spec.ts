@@ -4,6 +4,15 @@ test.use({
   authRole: "driver",
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Driver
+ * Module: RBAC
+ * Objective: Verify verify Products read-only UI using the explicit actions and assertions in this test.
+ * Steps: Follow the verify Products read-only UI flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The behavior stated by this scenario matches its explicit UI/API assertions; no successful persistence is implied by an intercepted request.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Driver - verify Products read-only UI", async ({ page }) => {
   await page.goto("/dashboard");
 

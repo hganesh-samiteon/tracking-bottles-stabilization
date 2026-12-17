@@ -4,6 +4,15 @@ test.use({
   authRole: "admin",
 });
 
+/**
+ * Test ID: See the generated title or parameterized scenario data
+ * Role: Admin
+ * Module: RBAC
+ * Objective: Verify inspect Trucks UI and API using the explicit actions and assertions in this test.
+ * Steps: Follow the inspect Trucks UI and API flow implemented below; parameterized cases apply their declared inputs and role-specific data.
+ * Expected Result: The read-only observations and explicit readiness/data-safety assertions in this scenario are recorded; inspection alone is not full functional verification.
+ * Data Safety: Keep the scenario read-only or retain its existing request interception; do not make persistent business-data changes.
+ */
 test("Admin - inspect Trucks UI and API", async ({ page }) => {
   await page.goto("/dashboard");
 
@@ -81,25 +90,4 @@ test("Admin - inspect Trucks UI and API", async ({ page }) => {
 
   console.log("Trucks API status:", response.status());
 });
-
-const truckRoleCases = [
-  {
-    role: "Admin",
-    email: process.env.ADMIN_EMAIL!,
-    password: process.env.ADMIN_PASSWORD!,
-    canCreate: true,
-  },
-  {
-    role: "Branch Manager",
-    email: process.env.BRANCH_MANAGER_EMAIL!,
-    password: process.env.BRANCH_MANAGER_PASSWORD!,
-    canCreate: true,
-  },
-  {
-    role: "Driver",
-    email: process.env.DRIVER_EMAIL!,
-    password: process.env.DRIVER_PASSWORD!,
-    canCreate: false,
-  },
-];
 
